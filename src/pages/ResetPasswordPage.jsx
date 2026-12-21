@@ -75,49 +75,133 @@ export default function ResetPasswordPage() {
   // Guard: Verify that a valid recovery session or token exists
   useEffect(() => {
     let active = true
+    let settled = false
+    let timeoutId = null
+
+    function finishValidSession() {
+      if (!active || settled) return
+      settled = true
+      if (timeoutId) clearTimeout(timeoutId)
+      setCheckingSession(false)
+      if (window.location.hash || window.location.search) {
+        window.history.replaceState(null, "", window.location.pathname)
+      }
+    }
+
+    function failAndRedirect(message) {
+      if (!active || settled) return
+      settled = true
+      if (timeoutId) clearTimeout(timeoutId)
+      toast.error(message)
+      navigate("/forgot-password", { replace: true })
+    }
+
+    // Listen for auth events first so we don't miss PASSWORD_RECOVERY / SIGNED_IN / INITIAL_SESSION
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active || settled) return
+      if (
+        session &&
+        (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN" || event === "INITIAL_SESSION")
+      ) {
+        finishValidSession()
+      }
+    })
 
     async function verifyRecoverySession() {
-      // 1. Check if Supabase passed an error in the URL hash (e.g. expired or invalid token)
-      const hash = window.location.hash
-      if (hash && hash.includes("error=")) {
-        const params = new URLSearchParams(hash.replace(/^#/, "?"))
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""))
+      const searchParams = new URLSearchParams(window.location.search)
+
+      // 1. Check if Supabase passed an error in either URL hash or query string
+      const errorParam = hashParams.get("error") || searchParams.get("error")
+      if (errorParam) {
         const errorDesc =
-          params.get("error_description")?.replace(/\+/g, " ") ||
-          "Password reset link is invalid or has expired."
-        toast.error(errorDesc)
-        navigate("/forgot-password", { replace: true })
+          (hashParams.get("error_description") || searchParams.get("error_description"))?.replace(
+            /\+/g,
+            " "
+          ) || "Password reset link is invalid or has expired."
+        failAndRedirect(errorDesc)
         return
       }
 
-      // 2. Check if a session exists
+      // 2. Check if a session already exists (e.g. implicit hash already parsed, or StrictMode remount)
       const {
-        data: { session },
+        data: { session: existingSession },
       } = await supabase.auth.getSession()
 
-      if (!active) return
-
-      if (!session) {
-        toast.error("No active password reset session. Please request a new recovery link.")
-        navigate("/forgot-password", { replace: true })
+      if (!active || settled) return
+      if (existingSession) {
+        finishValidSession()
         return
       }
 
-      setCheckingSession(false)
+      // 3. Handle PKCE ?code=... or custom ?token_hash=...&type=recovery links
+      const code = searchParams.get("code")
+      const tokenHash = searchParams.get("token_hash")
+      const type = searchParams.get("type")
+
+      if (code) {
+        const { data, error } = await supabase.auth.exchangeCodeForSession(code)
+        if (!active || settled) return
+        if (error) {
+          // In StrictMode, the first mount may have already consumed the code
+          const {
+            data: { session: retrySession },
+          } = await supabase.auth.getSession()
+          if (retrySession) {
+            finishValidSession()
+            return
+          }
+          failAndRedirect(error.message || "Password reset link is invalid or has expired.")
+          return
+        }
+        if (data?.session) {
+          finishValidSession()
+          return
+        }
+      } else if (tokenHash && type === "recovery") {
+        const { data, error } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        })
+        if (!active || settled) return
+        if (error) {
+          const {
+            data: { session: retrySession },
+          } = await supabase.auth.getSession()
+          if (retrySession) {
+            finishValidSession()
+            return
+          }
+          failAndRedirect(error.message || "Password reset link is invalid or has expired.")
+          return
+        }
+        if (data?.session) {
+          finishValidSession()
+          return
+        }
+      }
+
+      // 4. If URL has implicit hash tokens, wait briefly for Supabase detectSessionInUrl to finish
+      const hasImplicitTokens =
+        hashParams.has("access_token") || hashParams.get("type") === "recovery"
+
+      if (hasImplicitTokens) {
+        timeoutId = setTimeout(() => {
+          failAndRedirect("Password reset link is invalid or has expired. Please request a new one.")
+        }, 4000)
+        return
+      }
+
+      failAndRedirect("No active password reset session. Please request a new recovery link.")
     }
 
     verifyRecoverySession()
 
-    // Listen for PASSWORD_RECOVERY event from Supabase
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session) {
-        setCheckingSession(false)
-      }
-    })
-
     return () => {
       active = false
+      if (timeoutId) clearTimeout(timeoutId)
       subscription.unsubscribe()
     }
   }, [navigate])

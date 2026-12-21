@@ -284,7 +284,7 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
             aria-labelledby="change-password-modal-title"
             className={`relative pointer-events-auto z-10 flex flex-col select-none ${
               isMobile
-                ? "w-full max-w-lg mx-auto rounded-t-3xl max-h-[92dvh] h-auto p-5 pb-8 overflow-y-auto"
+                ? "w-full max-w-lg mx-auto rounded-t-3xl max-h-[92dvh] h-auto px-5 pt-3 pb-0 overflow-hidden"
                 : "w-full max-w-md rounded-3xl p-5 sm:p-7"
             }`}
             style={{
@@ -363,7 +363,12 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
             </div>
 
             {/* Form Content */}
-            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              className={`mt-4 space-y-4 ${
+                isMobile ? "overflow-y-auto overscroll-contain pb-8 pr-0.5 flex-1 min-h-0" : ""
+              }`}
+            >
               {/* Server Error Notice */}
               {serverError && (
                 <motion.div
@@ -444,6 +449,7 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
                   />
                   <button
                     type="button"
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setShowNew((prev) => !prev)}
                     className="absolute right-3 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
                     tabIndex={-1}

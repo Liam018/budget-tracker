@@ -29,15 +29,7 @@ export default function WatchlistHeader({
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
       {/* Title & Metadata */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <div
-          className="w-8 h-8 rounded-xl flex items-center justify-center text-amber-500 shrink-0"
-          style={{
-            background: NEU.bg,
-            boxShadow: NEU.insetSm,
-          }}
-        >
-          <Star size={16} strokeWidth={2.4} className="text-amber-500 fill-amber-500/20" />
-        </div>
+       
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <h3 className="text-xs sm:text-base font-extrabold text-neutral-800 tracking-tight leading-tight truncate">

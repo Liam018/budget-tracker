@@ -37,19 +37,7 @@ export default function ConverterHeader({ marketStatus, isLoadingRates, onRefres
   return (
     <div className="flex items-center justify-between gap-2.5 mb-4 sm:mb-5">
       <div className="flex items-center gap-2.5 min-w-0">
-        <div
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-brand-600 shrink-0"
-          style={{
-            background: "var(--neu-bg)",
-            boxShadow: "var(--neu-inset-sm)",
-          }}
-        >
-          <TrendingUp
-            size={18}
-            strokeWidth={2.4}
-            className="text-brand-600"
-          />
-        </div>
+      
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <h3 className="text-xs sm:text-base font-extrabold text-neutral-800 tracking-tight leading-tight truncate sm:whitespace-normal">

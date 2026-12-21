@@ -53,6 +53,16 @@ export default function ProfilePage() {
     }
   }
 
+  async function handleUpdateName(newName) {
+    try {
+      await updateProfile({ full_name: newName })
+      toast.success("Name updated successfully")
+    } catch (err) {
+      toast.error("Failed to update name")
+      throw err
+    }
+  }
+
   async function handleSignOut() {
     const ok = await confirm({
       title: "Sign Out?",
@@ -90,6 +100,7 @@ export default function ProfilePage() {
         initials={initials}
         currentCurrency={currentCurrencyObj}
         onOpenCurrencyModal={() => setIsCurrencyModalOpen(true)}
+        onUpdateName={handleUpdateName}
       />
 
       {/* ── Financial Tools Card (Quick Access to Live Rates) ── */}
@@ -101,15 +112,6 @@ export default function ProfilePage() {
         }}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-600 shrink-0"
-            style={{
-              background: "var(--neu-bg)",
-              boxShadow: "var(--neu-inset-sm)",
-            }}
-          >
-            <MorphIcon icon={TrendingUp} size={18} strokeWidth={2.4} className="text-brand-600" />
-          </div>
           <div className="min-w-0">
             <h3 className="text-sm font-extrabold text-neutral-800 tracking-tight">
               Currency Converter & Live Rates

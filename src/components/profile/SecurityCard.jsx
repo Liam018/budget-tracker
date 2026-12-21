@@ -1,6 +1,6 @@
 import { motion } from "motion/react"
 import { MorphIcon } from "morphicons/react"
-import { Shield, KeyRound } from "lucide"
+import { KeyRound } from "lucide"
 import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
 
@@ -18,15 +18,6 @@ export default function SecurityCard({ onOpenChangePassword }) {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
-          <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-600 shrink-0"
-            style={{
-              background: "var(--neu-bg)",
-              boxShadow: "var(--neu-inset-sm)",
-            }}
-          >
-            <MorphIcon icon={Shield} size={18} strokeWidth={2.4} className="text-brand-600" />
-          </div>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">

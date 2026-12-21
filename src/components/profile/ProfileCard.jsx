@@ -1,12 +1,15 @@
-import { motion } from "motion/react"
+import { useState } from "react"
+import { motion, AnimatePresence } from "motion/react"
 import { MorphIcon } from "morphicons/react"
-import { Mail, CheckCircle2, Coins } from "lucide"
+import { Mail, Coins, Pencil, Check, X, Loader2 } from "lucide"
 import { CountryFlag } from "../ui"
 import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
+import { sanitizeName } from "../../lib/sanitizer"
+import { validateField, required, minLength, maxLength } from "../../lib/validators"
 
 /**
- * ProfileCard — Displays user identity, active session status,
+ * ProfileCard — Displays user identity, inline name editing,
  * and current default app currency with modal trigger.
  */
 export default function ProfileCard({
@@ -15,7 +18,67 @@ export default function ProfileCard({
   initials,
   currentCurrency,
   onOpenCurrencyModal,
+  onUpdateName,
 }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [nameInput, setNameInput] = useState(displayName || "")
+  const [error, setError] = useState("")
+  const [isSaving, setIsSaving] = useState(false)
+
+  function startEditing() {
+    setNameInput(displayName || "")
+    setError("")
+    setIsEditing(true)
+  }
+
+  function cancelEditing() {
+    if (isSaving) return
+    setNameInput(displayName || "")
+    setError("")
+    setIsEditing(false)
+  }
+
+  function validateName(value) {
+    const cleaned = sanitizeName(value)
+    return validateField(
+      cleaned,
+      required("Full name"),
+      minLength(2, "Full name"),
+      maxLength(80, "Full name")
+    )
+  }
+
+  async function handleSave(e) {
+    e.preventDefault()
+    const cleaned = sanitizeName(nameInput)
+    const validationError = validateName(cleaned)
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+
+    if (cleaned === displayName) {
+      setIsEditing(false)
+      return
+    }
+
+    if (!onUpdateName) {
+      setIsEditing(false)
+      return
+    }
+
+    setIsSaving(true)
+    setError("")
+    try {
+      await onUpdateName(cleaned)
+      setIsEditing(false)
+    } catch (err) {
+      setError(err?.message || "Could not update name. Please try again.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
   return (
     <div
       className="rounded-2xl sm:rounded-3xl p-4 sm:p-7"
@@ -37,20 +100,115 @@ export default function ProfileCard({
 
         <div className="flex-1 min-w-0 w-full">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-neutral-800 tracking-tight">
-                {displayName}
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 flex items-center justify-center sm:justify-start gap-1.5 mt-0.5 truncate">
+            <div className="min-w-0 w-full">
+              {isEditing ? (
+                <form onSubmit={handleSave} className="space-y-1.5" noValidate>
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <div
+                      className={`flex items-center h-10 px-3 rounded-xl border transition-all flex-1 min-w-0 ${
+                        error ? "border-rose-400" : "border-neutral-300/40"
+                      }`}
+                      style={{
+                        background: NEU.bg,
+                        boxShadow: NEU.insetSm,
+                      }}
+                    >
+                      <input
+                        type="text"
+                        value={nameInput}
+                        onChange={(e) => {
+                          setNameInput(e.target.value)
+                          if (error) setError("")
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") cancelEditing()
+                        }}
+                        placeholder="Your full name"
+                        aria-label="Full name"
+                        maxLength={80}
+                        disabled={isSaving}
+                        autoFocus
+                        className="w-full bg-transparent text-sm sm:text-base font-extrabold text-neutral-800 outline-none"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-center sm:justify-start gap-2 shrink-0">
+                      <motion.button
+                        whileHover={neuButtonHover}
+                        whileTap={neuButtonTap}
+                        type="submit"
+                        disabled={isSaving}
+                        className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 transition-all cursor-pointer select-none shadow-sm"
+                      >
+                        {isSaving ? (
+                          <MorphIcon icon={Loader2} size={14} className="animate-spin" />
+                        ) : (
+                          <MorphIcon icon={Check} size={14} strokeWidth={2.4} />
+                        )}
+                        <span>{isSaving ? "Saving..." : "Save"}</span>
+                      </motion.button>
+
+                      <motion.button
+                        whileHover={neuButtonHover}
+                        whileTap={neuButtonTap}
+                        type="button"
+                        onClick={cancelEditing}
+                        disabled={isSaving}
+                        aria-label="Cancel editing name"
+                        className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-xl text-xs font-bold text-neutral-600 hover:text-neutral-800 disabled:opacity-50 transition-all cursor-pointer select-none"
+                        style={{
+                          background: NEU.bg,
+                          boxShadow: NEU.raisedSm,
+                        }}
+                      >
+                        <MorphIcon icon={X} size={14} strokeWidth={2.2} />
+                        <span>Cancel</span>
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  <AnimatePresence>
+                    {error && (
+                      <motion.p
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="text-[11px] font-semibold text-rose-600 text-center sm:text-left"
+                      >
+                        {error}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+                </form>
+              ) : (
+                <div className="flex items-center justify-center sm:justify-start gap-2">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-neutral-800 tracking-tight truncate">
+                    {displayName}
+                  </h2>
+                  {onUpdateName && (
+                    <motion.button
+                      whileHover={neuButtonHover}
+                      whileTap={neuButtonTap}
+                      type="button"
+                      onClick={startEditing}
+                      aria-label="Edit name"
+                      title="Edit name"
+                      className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-neutral-500 hover:text-brand-600 transition-colors cursor-pointer shrink-0 select-none"
+                      style={{
+                        background: NEU.bg,
+                        boxShadow: NEU.raisedSm,
+                      }}
+                    >
+                      <MorphIcon icon={Pencil} size={13} strokeWidth={2.2} />
+                    </motion.button>
+                  )}
+                </div>
+              )}
+
+              <p className="text-xs sm:text-sm text-neutral-500 flex items-center justify-center sm:justify-start gap-1.5 mt-1 truncate">
                 <MorphIcon icon={Mail} size={13} className="text-neutral-400 shrink-0" strokeWidth={2} />
                 <span className="truncate">{email}</span>
               </p>
-            </div>
-
-            {/* Status Badge */}
-            <div className="self-center sm:self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20">
-              <MorphIcon icon={CheckCircle2} size={12} className="text-emerald-600" strokeWidth={2.4} />
-              Active Session
             </div>
           </div>
 

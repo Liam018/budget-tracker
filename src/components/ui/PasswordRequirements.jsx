@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from "motion/react"
-import { Check, Circle } from "lucide-react"
+import { motion } from "motion/react"
+import { Check, Circle } from "lucide"
 
 export default function PasswordRequirements({ password = "", isFocused = false }) {
   // Show rules when user starts typing or when the field is focused
@@ -26,15 +26,14 @@ export default function PasswordRequirements({ password = "", isFocused = false 
   const allPassed = rules.every((r) => r.passed)
 
   return (
-    <AnimatePresence>
-      {shouldShow && (
-        <motion.div
-          initial={{ opacity: 0, height: 0, marginTop: 0 }}
-          animate={{ opacity: 1, height: "auto", marginTop: 8 }}
-          exit={{ opacity: 0, height: 0, marginTop: 0 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
-          className="overflow-hidden"
-        >
+    <div
+      aria-hidden={!shouldShow}
+      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+        shouldShow ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+      }`}
+    >
+      <div className="overflow-hidden min-h-0">
+        <div className="pt-2">
           <div
             className="p-3 rounded-xl"
             style={{
@@ -80,8 +79,8 @@ export default function PasswordRequirements({ password = "", isFocused = false 
               ))}
             </ul>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    </div>
   )
 }

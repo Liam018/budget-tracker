@@ -88,15 +88,6 @@ export default function CurrencyCheatsheetCard({
     >
       {/* Header */}
       <div className="flex items-center gap-2.5 mb-4">
-        <div
-          className="w-8 h-8 rounded-xl flex items-center justify-center text-brand-600 shrink-0"
-          style={{
-            background: NEU.bg,
-            boxShadow: NEU.insetSm,
-          }}
-        >
-          <Calculator size={16} strokeWidth={2.4} className="text-brand-600" />
-        </div>
         <div>
           <h3 className="text-xs sm:text-base font-extrabold text-neutral-800 tracking-tight leading-tight">
             Traveler&apos;s FX Cheatsheet

@@ -1,11 +1,13 @@
 
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { supabase } from "../lib/supabase"
 
 export const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate()
   const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -21,7 +23,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
+      async (event, session) => {
         const currentUser = session?.user ?? null
         setUser(currentUser)
         if (currentUser) {
@@ -32,10 +34,16 @@ export function AuthProvider({ children }) {
           setProfile(null)
         }
         setLoading(false)
+
+        // If Supabase redirected to Site URL (e.g. "/") with a recovery token instead of /reset-password,
+        // route the user to /reset-password so they can complete their password change.
+        if (event === "PASSWORD_RECOVERY" && window.location.pathname !== "/reset-password") {
+          navigate("/reset-password", { replace: true })
+        }
       }
     )
     return () => subscription.unsubscribe()
-  }, [])
+  }, [navigate])
 
   async function signUp(email, password, fullName) {
     const { data, error } = await supabase.auth.signUp({
