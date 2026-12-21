@@ -1,5 +1,5 @@
 import { motion } from "motion/react"
-import { Check, Circle } from "lucide"
+import { Check, Circle } from "lucide-react"
 
 export default function PasswordRequirements({ password = "", isFocused = false }) {
   // Show rules when user starts typing or when the field is focused
