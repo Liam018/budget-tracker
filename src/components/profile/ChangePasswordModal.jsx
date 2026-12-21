@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence, useDragControls } from "motion/react"
 import { MorphIcon } from "morphicons/react"
-import { Lock, X, ShieldCheck, AlertCircle, Loader2 } from "lucide"
+import { X, ShieldCheck, AlertCircle, Loader2 } from "lucide"
 import { MorphEyeIcon, toast } from "../ui"
 import PasswordRequirements from "../ui/PasswordRequirements"
 import { useAuth } from "../../hooks/useAuth"
@@ -324,15 +324,6 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
               }`}
             >
               <div className="flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-600 shrink-0"
-                  style={{
-                    background: NEU.bg,
-                    boxShadow: NEU.insetSm,
-                  }}
-                >
-                  <MorphIcon icon={Lock} size={18} strokeWidth={2.4} className="text-brand-600" />
-                </div>
                 <div>
                   <h3
                     id="change-password-modal-title"

@@ -11,10 +11,16 @@ import { triggerHaptic } from "../../lib/haptics"
 export default function AccountBalance({
   balance = 0,
   currency = "PHP",
+  originalBalance,
+  originalCurrency,
   isCredit = false,
 }) {
   const [showBalance, setShowBalance] = useState(true)
   const numBalance = parseFloat(balance) || 0
+  const showOriginal =
+    originalBalance !== undefined &&
+    originalCurrency &&
+    originalCurrency !== currency
 
   const toggleBalance = (e) => {
     e.stopPropagation()
@@ -55,6 +61,12 @@ export default function AccountBalance({
       >
         {showBalance ? formatCurrency(numBalance, currency) : "••••••••"}
       </p>
+
+      {showOriginal && (
+        <p className="text-[10px] font-semibold text-neutral-400 font-mono tabular-nums mt-0.5">
+          ≈ {showBalance ? formatCurrency(originalBalance, originalCurrency) : "••••"}
+        </p>
+      )}
     </div>
   )
 }

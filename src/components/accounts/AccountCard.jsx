@@ -20,6 +20,8 @@ import AccountBalance from "./AccountBalance"
  */
 export default function AccountCard({
   account,
+  displayCurrency,
+  exchangeRates,
   onEdit,
   onArchive,
   onDelete,
@@ -38,6 +40,21 @@ export default function AccountCard({
     account_number,
     is_archived = false,
   } = account || {}
+
+  const targetCurrency = displayCurrency || currency
+  const numBalance = parseFloat(balance) || 0
+
+  let effectiveBalance = numBalance
+  let effectiveCurrency = currency
+
+  if (targetCurrency !== currency && exchangeRates) {
+    const fromRate = currency === "PHP" ? 1 : exchangeRates[currency]
+    const toRate = targetCurrency === "PHP" ? 1 : exchangeRates[targetCurrency]
+    if (fromRate && toRate) {
+      effectiveBalance = (numBalance / fromRate) * toRate
+      effectiveCurrency = targetCurrency
+    }
+  }
 
   const isCredit = type === "credit_card"
 
@@ -179,8 +196,10 @@ export default function AccountCard({
         <div className="relative z-10 pt-3 border-t border-neutral-300/40 flex items-end justify-between gap-3">
           <AccountChip color={color} />
           <AccountBalance
-            balance={balance}
-            currency={currency}
+            balance={effectiveBalance}
+            currency={effectiveCurrency}
+            originalBalance={effectiveCurrency !== currency ? numBalance : undefined}
+            originalCurrency={effectiveCurrency !== currency ? currency : undefined}
             isCredit={isCredit}
           />
         </div>

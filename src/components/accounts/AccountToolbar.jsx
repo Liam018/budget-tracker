@@ -1,15 +1,17 @@
 import { motion } from "motion/react"
-import { Search, X, RefreshCw, Plus } from "lucide-react"
+import { Search, X, RefreshCw, Plus, ArrowUpDown } from "lucide-react"
 import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
 
 /**
- * AccountToolbar — Action toolbar containing the search input, accounts counter,
- * refresh button, and 'Add Account' button.
+ * AccountToolbar — Action toolbar containing the search input, sort selector,
+ * accounts counter, refresh button, and 'Add Account' button.
  */
 export default function AccountToolbar({
   searchQuery,
   onSearchChange,
+  sortBy = "default",
+  onSortChange,
   count = 0,
   isRefreshing = false,
   onRefresh,
@@ -57,10 +59,34 @@ export default function AccountToolbar({
       </div>
 
       {/* Action Controls & Match Counter */}
-      <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-        <span className="text-xs font-bold text-neutral-500 hidden sm:inline-block">
+      <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+        <span className="text-xs font-bold text-neutral-500 hidden lg:inline-block mr-1">
           {count} {count === 1 ? "account" : "accounts"}
         </span>
+
+        {/* Sort Selector */}
+        {onSortChange && (
+          <div
+            className="flex items-center gap-1.5 px-2.5 h-10 rounded-xl shrink-0"
+            style={{
+              background: NEU.bg,
+              boxShadow: NEU.raisedSm,
+            }}
+          >
+            <ArrowUpDown size={13} strokeWidth={2.4} className="text-neutral-400 shrink-0" />
+            <select
+              value={sortBy}
+              onChange={(e) => onSortChange(e.target.value)}
+              aria-label="Sort accounts"
+              className="bg-transparent text-xs font-bold text-neutral-700 outline-none cursor-pointer pr-1"
+            >
+              <option value="default">Default</option>
+              <option value="balance_desc">Highest balance</option>
+              <option value="balance_asc">Lowest balance</option>
+              <option value="name_asc">Name A–Z</option>
+            </select>
+          </div>
+        )}
 
         {/* Refresh Button */}
         <motion.button

@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect } from "react"
 import { useAccounts } from "../hooks/useAccounts"
+import { useAuth } from "../hooks/useAuth"
+import { getExchangeRates } from "../services/currencyService"
 import {
   AccountNetWorthSummary,
   AccountFilterTabs,
@@ -7,7 +9,8 @@ import {
   AccountGrid,
   AccountModal,
 } from "../components/accounts"
-import { ConfirmModal } from "../components/ui"
+import { CurrencyPickerSheet } from "../components/profile"
+import { ConfirmModal, toast } from "../components/ui"
 
 /**
  * AccountsPage — Comprehensive Accounts & Wallets Management System.
@@ -15,12 +18,14 @@ import { ConfirmModal } from "../components/ui"
  * Fully responsive Neumorphic multi-column layout across all screen sizes.
  */
 export default function AccountsPage() {
+  const { profile, updateProfile } = useAuth()
   const {
     accounts,
     activeAccounts,
     archivedAccounts,
     isLoading,
     isRefreshing,
+    error,
     metrics,
     addAccount,
     updateAccount,
@@ -29,8 +34,39 @@ export default function AccountsPage() {
     refreshAccounts,
   } = useAccounts()
 
+  const currentCurrencyCode = profile?.currency || "PHP"
+  const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false)
+  const [isUpdatingCurrency, setIsUpdatingCurrency] = useState(false)
+  const [exchangeRates, setExchangeRates] = useState(null)
+  const [rateError, setRateError] = useState(false)
+
+  useEffect(() => {
+    if (!currentCurrencyCode || currentCurrencyCode === "PHP") return
+
+    let active = true
+    getExchangeRates("PHP")
+      .then((data) => {
+        if (active && data?.rates) {
+          setExchangeRates(data.rates)
+          setRateError(false)
+        }
+      })
+      .catch(() => {
+        if (active) setRateError(true)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [currentCurrencyCode])
+
+  const isLoadingRate = Boolean(
+    currentCurrencyCode && currentCurrencyCode !== "PHP" && !exchangeRates && !rateError
+  )
+
   const [selectedType, setSelectedType] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
+  const [sortBy, setSortBy] = useState("default")
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [accountToEdit, setAccountToEdit] = useState(null)
   const [accountToDelete, setAccountToDelete] = useState(null)
@@ -62,8 +98,16 @@ export default function AccountsPage() {
       )
     }
 
+    if (sortBy === "balance_desc") {
+      list = [...list].sort((a, b) => (parseFloat(b.balance) || 0) - (parseFloat(a.balance) || 0))
+    } else if (sortBy === "balance_asc") {
+      list = [...list].sort((a, b) => (parseFloat(a.balance) || 0) - (parseFloat(b.balance) || 0))
+    } else if (sortBy === "name_asc") {
+      list = [...list].sort((a, b) => (a.name || "").localeCompare(b.name || ""))
+    }
+
     return list
-  }, [selectedType, activeAccounts, archivedAccounts, searchQuery])
+  }, [selectedType, activeAccounts, archivedAccounts, searchQuery, sortBy])
 
   // Count items for each filter tab
   const getTabCount = (tabId) => {
@@ -109,6 +153,25 @@ export default function AccountsPage() {
     setIsModalOpen(true)
   }
 
+  // Handle currency change via CurrencyPickerSheet
+  const handleSelectCurrency = async (currencyCode) => {
+    if (currencyCode === currentCurrencyCode) {
+      setIsCurrencyModalOpen(false)
+      return
+    }
+
+    setIsUpdatingCurrency(true)
+    try {
+      await updateProfile({ currency: currencyCode })
+      setIsCurrencyModalOpen(false)
+      toast.success(`Display currency changed to ${currencyCode}`)
+    } catch {
+      toast.error("Failed to update currency preference")
+    } finally {
+      setIsUpdatingCurrency(false)
+    }
+  }
+
   // Handle Delete Confirmation
   const handleConfirmDelete = async () => {
     if (!accountToDelete) return
@@ -125,10 +188,10 @@ export default function AccountsPage() {
       {/* ── Net Worth & Assets Overview Card ── */}
       <AccountNetWorthSummary
         metrics={metrics}
-        onAddAccount={() => {
-          setAccountToEdit(null)
-          setIsModalOpen(true)
-        }}
+        currency={currentCurrencyCode}
+        exchangeRates={exchangeRates}
+        isLoadingRate={isLoadingRate}
+        onOpenCurrencyModal={() => setIsCurrencyModalOpen(true)}
       />
 
       {/* ── Categories Navigation & Action Toolbar ── */}
@@ -143,6 +206,8 @@ export default function AccountsPage() {
         <AccountToolbar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
           count={filteredAccounts.length}
           isRefreshing={isRefreshing}
           onRefresh={refreshAccounts}
@@ -157,8 +222,11 @@ export default function AccountsPage() {
       {/* ── Accounts Cards Responsive Grid ── */}
       <AccountGrid
         isLoading={isLoading}
+        error={error}
         totalAccountsCount={accounts.length}
         filteredAccounts={filteredAccounts}
+        displayCurrency={currentCurrencyCode}
+        exchangeRates={exchangeRates}
         onEdit={handleOpenEdit}
         onArchive={archiveAccount}
         onDelete={setAccountToDelete}
@@ -167,6 +235,11 @@ export default function AccountsPage() {
           setIsModalOpen(true)
         }}
         onSelectQuickPreset={handleSelectQuickPreset}
+        onRetry={() => refreshAccounts()}
+        onResetFilters={() => {
+          setSearchQuery("")
+          setSelectedType("all")
+        }}
       />
 
       {/* ── Add / Edit Account Modal ── */}
@@ -179,6 +252,15 @@ export default function AccountsPage() {
         onSave={handleSaveAccount}
         accountToEdit={accountToEdit}
         isSaving={isSaving}
+      />
+
+      {/* ── Currency Picker Sheet ── */}
+      <CurrencyPickerSheet
+        isOpen={isCurrencyModalOpen}
+        onClose={() => setIsCurrencyModalOpen(false)}
+        currentCurrencyCode={currentCurrencyCode}
+        onSelectCurrency={handleSelectCurrency}
+        isUpdating={isUpdatingCurrency}
       />
 
       {/* ── Delete Confirmation Dialog ── */}

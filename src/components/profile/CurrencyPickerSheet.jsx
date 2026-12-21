@@ -203,22 +203,21 @@ export default function CurrencyPickerSheet({
                   </p>
                 </div>
 
-                {/* Desktop Close Button */}
-                {!isMobile && (
-                  <motion.button
-                    whileHover={neuButtonHover}
-                    whileTap={neuButtonTap}
-                    onClick={onClose}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0"
-                    style={{
-                      background: NEU.bg,
-                      boxShadow: NEU.raisedSm,
-                    }}
-                    aria-label="Close dialog"
-                  >
-                    <MorphIcon icon={X} size={15} strokeWidth={2.4} />
-                  </motion.button>
-                )}
+                {/* Close Button */}
+                <motion.button
+                  whileHover={neuButtonHover}
+                  whileTap={neuButtonTap}
+                  type="button"
+                  onClick={onClose}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0 select-none"
+                  style={{
+                    background: NEU.bg,
+                    boxShadow: NEU.raisedSm,
+                  }}
+                  aria-label="Close dialog"
+                >
+                  <MorphIcon icon={X} size={15} strokeWidth={2.4} />
+                </motion.button>
               </div>
 
               {/* Search Bar with Inset Dish + stale blur indicator */}
