@@ -1,10 +1,18 @@
-import { motion } from "motion/react"
+import { useState, useEffect, useRef } from "react"
+import { motion, AnimatePresence } from "motion/react"
 import { Search, X, RefreshCw, Plus, ArrowUpDown } from "lucide-react"
 import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
 
+const SORT_OPTIONS = [
+  { id: "default", label: "Default", shortLabel: "Sort" },
+  { id: "balance_desc", label: "Highest balance", shortLabel: "Highest" },
+  { id: "balance_asc", label: "Lowest balance", shortLabel: "Lowest" },
+  { id: "name_asc", label: "Name A–Z", shortLabel: "Name" },
+]
+
 /**
- * AccountToolbar — Action toolbar containing the search input, sort selector,
+ * AccountToolbar — Action toolbar containing the search input, custom sort popover,
  * accounts counter, refresh button, and 'Add Account' button.
  */
 export default function AccountToolbar({
@@ -18,6 +26,31 @@ export default function AccountToolbar({
   onAddAccount,
   selectedType = "all",
 }) {
+  const [isSortOpen, setIsSortOpen] = useState(false)
+  const sortMenuRef = useRef(null)
+
+  useEffect(() => {
+    if (!isSortOpen) return
+
+    function handleClickOutside(e) {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target)) {
+        setIsSortOpen(false)
+      }
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === "Escape") setIsSortOpen(false)
+    }
+
+    document.addEventListener("pointerdown", handleClickOutside)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isSortOpen])
+
+  const activeSort = SORT_OPTIONS.find((opt) => opt.id === sortBy) || SORT_OPTIONS[0]
   return (
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       {/* Search Input */}
@@ -64,27 +97,74 @@ export default function AccountToolbar({
           {count} {count === 1 ? "account" : "accounts"}
         </span>
 
-        {/* Sort Selector */}
+        {/* Custom Sort Popover */}
         {onSortChange && (
-          <div
-            className="flex items-center gap-1.5 px-2.5 h-10 rounded-xl shrink-0"
-            style={{
-              background: NEU.bg,
-              boxShadow: NEU.raisedSm,
-            }}
-          >
-            <ArrowUpDown size={13} strokeWidth={2.4} className="text-neutral-400 shrink-0" />
-            <select
-              value={sortBy}
-              onChange={(e) => onSortChange(e.target.value)}
+          <div ref={sortMenuRef} className="relative shrink-0">
+            <motion.button
+              type="button"
+              whileHover={neuButtonHover}
+              whileTap={neuButtonTap}
+              onClick={() => setIsSortOpen((prev) => !prev)}
+              title="Sort accounts"
               aria-label="Sort accounts"
-              className="bg-transparent text-xs font-bold text-neutral-700 outline-none cursor-pointer pr-1"
+              aria-expanded={isSortOpen}
+              className={`h-10 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer select-none flex items-center justify-center gap-1.5 ${
+                sortBy !== "default"
+                  ? "text-brand-600 font-extrabold"
+                  : "text-neutral-600 hover:text-neutral-800"
+              }`}
+              style={{
+                background: NEU.bg,
+                boxShadow: isSortOpen ? NEU.insetSm : NEU.raisedSm,
+              }}
             >
-              <option value="default">Default</option>
-              <option value="balance_desc">Highest balance</option>
-              <option value="balance_asc">Lowest balance</option>
-              <option value="name_asc">Name A–Z</option>
-            </select>
+              <ArrowUpDown size={14} strokeWidth={2.4} />
+              <span>{activeSort.shortLabel}</span>
+            </motion.button>
+
+            <AnimatePresence>
+              {isSortOpen && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 4 }}
+                  transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute right-0 top-full mt-2 z-50 min-w-44 p-1.5 rounded-2xl border border-neutral-200/80 text-left"
+                  style={{
+                    background: "#edf0f7",
+                    boxShadow:
+                      "0 14px 32px -4px rgba(0, 0, 0, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.1), -3px -3px 8px rgba(255, 255, 255, 0.85)",
+                  }}
+                >
+                  <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 px-3 py-1">
+                    Sort by
+                  </p>
+                  {SORT_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        onSortChange(opt.id)
+                        setIsSortOpen(false)
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-between ${
+                        sortBy === opt.id
+                          ? "text-brand-600 font-black"
+                          : "text-neutral-700 hover:text-neutral-900 hover:bg-neutral-200/50"
+                      }`}
+                      style={{
+                        background: sortBy === opt.id ? "rgba(99, 102, 241, 0.08)" : undefined,
+                      }}
+                    >
+                      <span>{opt.label}</span>
+                      {sortBy === opt.id && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-600" />
+                      )}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
 

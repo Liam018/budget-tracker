@@ -6,7 +6,10 @@ import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
 import { triggerHaptic } from "../../lib/haptics"
 import { PHILIPPINE_INSTITUTION_PRESETS } from "../../services/accountService"
-import { getMorphAccountIcon } from "../../constants/accountConstants"
+import {
+  getMorphAccountIcon,
+  getInstitutionLogo,
+} from "../../constants/accountConstants"
 
 /**
  * AccountPresetGrid — Grid of Philippine financial institution presets (GCash, Maya, BDO, BPI, etc.)
@@ -160,6 +163,7 @@ export default function AccountPresetGrid({
                 const isSelected =
                   institution === preset.name || name === preset.name
                 const PresetIcon = getMorphAccountIcon(preset.icon)
+                const logoSrc = getInstitutionLogo(preset.name)
 
                 return (
                   <button
@@ -177,10 +181,19 @@ export default function AccountPresetGrid({
                     }}
                   >
                     <div
-                      className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0 shadow-xs text-xs"
+                      className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0 shadow-xs text-xs overflow-hidden"
                       style={{ background: preset.color }}
                     >
-                      <MorphIcon icon={PresetIcon} size={14} strokeWidth={2.4} />
+                      {logoSrc ? (
+                        <img
+                          src={logoSrc}
+                          alt={preset.name}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <MorphIcon icon={PresetIcon} size={14} strokeWidth={2.4} />
+                      )}
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold truncate leading-tight">

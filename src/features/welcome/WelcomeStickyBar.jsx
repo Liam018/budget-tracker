@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
-import { ArrowRight, Download, ChevronDown, CheckCircle2, Share, PlusSquare, X } from "lucide-react"
+import { ArrowRight, Download, ChevronDown, X } from "lucide-react"
 import { triggerHaptic } from "../../lib/haptics"
-import { usePWAInstall } from "../../hooks/usePWAInstall"
 import { NEU } from "../../lib/neu"
 import kuriLogo from "../../assets/kuri-logo-2.png"
 
@@ -17,52 +16,28 @@ import kuriLogo from "../../assets/kuri-logo-2.png"
  * - Pure subtle Neumorphism: Matches Kuri's signature palette (#edf0f7) with tactile button depressions
  * - Safe-area aware for iPhone Home Indicator and Android gesture navigation
  */
-export function WelcomeStickyBar({ show }) {
+export function WelcomeStickyBar({ show, install }) {
   const [isMinimized, setIsMinimized] = useState(false)
-  const [showInstallModal, setShowInstallModal] = useState(false)
-  const [installedSuccess, setInstalledSuccess] = useState(false)
-  const timerRef = useRef(null)
+  const { open, setOpen, available: canInstall, isIOS, promptInstall } = install
+  const [focused, setFocused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const dialog = useRef(null)
 
-  const { isInstallable, isInstalled, isIOS, promptInstall } = usePWAInstall()
-
-  // Auto-minimize after 5 seconds when first shown or expanded
   useEffect(() => {
-    if (!show || showInstallModal) {
-      if (timerRef.current) clearTimeout(timerRef.current)
-      return
-    }
+    if (!show || open || isMinimized || hovered || focused) return
+    const timer = setTimeout(() => setIsMinimized(true), 5000)
+    return () => clearTimeout(timer)
+  }, [show, open, isMinimized, hovered, focused])
 
-    if (!isMinimized) {
-      if (timerRef.current) clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => {
-        setIsMinimized(true)
-      }, 5000)
-    }
+  useEffect(() => {
+    const sheet = dialog.current
+    if (open) sheet.showModal()
+    else sheet.close()
+  }, [open])
 
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-    }
-  }, [show, isMinimized, showInstallModal])
-
-  async function handleDirectInstallConfirm() {
-    triggerHaptic("medium")
-    if (isInstallable) {
-      const accepted = await promptInstall()
-      if (accepted) {
-        setInstalledSuccess(true)
-        setTimeout(() => setShowInstallModal(false), 1600)
-      } else {
-        setShowInstallModal(false)
-      }
-    } else {
-      setShowInstallModal(false)
-    }
-  }
-
-  function handleOpenInstallModal(e) {
-    e?.stopPropagation()
+  function handleOpenInstallModal() {
     triggerHaptic("light")
-    setShowInstallModal(true)
+    setOpen(true)
   }
 
   function handleExpand() {
@@ -76,8 +51,6 @@ export function WelcomeStickyBar({ show }) {
     setIsMinimized(true)
   }
 
-  const canInstall = !isInstalled && (isInstallable || isIOS)
-
   return (
     <>
       <AnimatePresence>
@@ -87,6 +60,10 @@ export function WelcomeStickyBar({ show }) {
             style={{
               bottom: "max(0.75rem, env(safe-area-inset-bottom, 0.75rem))",
             }}
+            onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true) }}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             role="complementary"
             aria-label="Quick action and install bar"
           >
@@ -133,7 +110,7 @@ export function WelcomeStickyBar({ show }) {
                 }}
               >
                 {/* Brand / Mascot Info */}
-                <div className="flex items-center gap-2 pl-1 min-w-0">
+                <div className="hidden min-[355px]:flex items-center gap-2 pl-1 min-w-0">
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
                     style={{
@@ -148,25 +125,25 @@ export function WelcomeStickyBar({ show }) {
                       draggable="false"
                     />
                   </div>
-                  <div className="flex flex-col leading-none truncate">
+                  <div className="hidden min-[410px]:flex flex-col leading-none truncate">
                     <span className="text-xs font-black text-neutral-900 tracking-tight">
                       Kuri
                     </span>
-                    <span className="text-[10px] text-neutral-500 font-semibold mt-0.5 truncate">
+                    <span className="text-[11px] text-neutral-600 font-semibold mt-0.5 truncate">
                       Smart, not kuripot
                     </span>
                   </div>
                 </div>
 
                 {/* Actions: Add to Home / Install + Start Free + Minimize */}
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0 mx-auto min-[355px]:mx-0">
                   {/* Direct Add to Home Button */}
                   {canInstall && (
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.94, boxShadow: NEU.pressed }}
                       onClick={handleOpenInstallModal}
-                      className="h-8.5 px-2.5 rounded-xl text-[11px] font-extrabold text-indigo-700 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      className="min-h-11 min-w-11 px-2.5 rounded-xl text-[11px] font-extrabold text-indigo-700 inline-flex items-center gap-1 cursor-pointer transition-colors"
                       style={{
                         background: "rgba(238, 242, 255, 0.9)",
                         boxShadow: "var(--neu-raised-sm)",
@@ -175,17 +152,17 @@ export function WelcomeStickyBar({ show }) {
                       aria-label="Add Kuri to Home Screen"
                     >
                       <Download size={13} className="text-indigo-600" />
-                      <span>Add to Home</span>
+                      <span className="hidden min-[440px]:inline">Add to Home</span>
                     </motion.button>
                   )}
 
                   {/* Start Free Primary Button */}
                   <Link
                     to="/register"
-                    className="btn-primary !w-auto h-8.5 py-0 px-3.5 !rounded-xl text-[11px] font-bold flex items-center gap-1 shrink-0 active:scale-95 transition-transform"
-                    aria-label="Create a free Kuri account"
+                    className="btn-primary !w-auto min-h-11 py-0 px-3.5 !rounded-full text-xs font-bold flex items-center gap-1 shrink-0 active:scale-95 transition-transform"
+                    aria-label="Get started free"
                   >
-                    <span>Start Free</span>
+                    <span>Get started free</span>
                     <ArrowRight size={12} />
                   </Link>
 
@@ -193,7 +170,7 @@ export function WelcomeStickyBar({ show }) {
                   <button
                     type="button"
                     onClick={handleManualMinimize}
-                    className="h-7 w-7 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-700 active:scale-90 transition-transform cursor-pointer shrink-0"
+                    className="size-11 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-700 active:scale-90 transition-transform cursor-pointer shrink-0"
                     title="Minimize"
                     aria-label="Minimize quick actions bar"
                   >
@@ -206,139 +183,24 @@ export function WelcomeStickyBar({ show }) {
         )}
       </AnimatePresence>
 
-      {/* Confirmation & Step-by-Step Install Modal */}
-      <AnimatePresence>
-        {showInstallModal && (
-          <>
-            {/* Scrim */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowInstallModal(false)}
-              className="fixed inset-0 z-50 bg-neutral-900/40 backdrop-blur-sm sm:hidden"
-              aria-hidden="true"
-            />
-
-            {/* Confirmation Sheet */}
-            <motion.div
-              initial={{ y: 100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 100, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-3.5 bottom-4 z-50 sm:hidden rounded-3xl p-5 shadow-[0_20px_48px_-8px_rgba(0,0,0,0.22)]"
-              style={{
-                background: "var(--neu-bg)",
-              }}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Install Kuri Confirmation"
-            >
-              {/* Header */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
-                    style={{
-                      background: "var(--neu-bg)",
-                      boxShadow: "var(--neu-raised-sm)",
-                    }}
-                  >
-                    <img src={kuriLogo} alt="Kuri Logo" className="w-9 h-9 object-contain" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-black text-neutral-900 tracking-tight">
-                      Install Kuri App
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 font-medium">
-                      Fast, lightweight, works offline
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowInstallModal(false)}
-                  className="p-1 rounded-full text-neutral-400 hover:text-neutral-700 cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Body: Native 1-Click for Android/Chrome vs Visual Guide for iOS */}
-              {isIOS ? (
-                <div className="space-y-2.5 my-3 py-2 border-y border-neutral-300/40 text-neutral-700 text-xs">
-                  <p className="font-semibold text-neutral-800">
-                    To install on iOS Safari:
-                  </p>
-                  <div className="flex items-center gap-2 text-neutral-600">
-                    <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-[10px] shrink-0">
-                      1
-                    </span>
-                    <span>Tap the <strong className="text-neutral-900 font-bold">Share</strong> button <Share size={13} className="inline text-indigo-600 ml-0.5" /> in your Safari toolbar.</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-neutral-600">
-                    <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-[10px] shrink-0">
-                      2
-                    </span>
-                    <span>Scroll down and select <strong className="text-neutral-900 font-bold">Add to Home Screen</strong> <PlusSquare size={13} className="inline text-indigo-600 ml-0.5" />.</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="my-3 py-2 text-neutral-600 text-xs space-y-1">
-                  <p>
-                    Add <strong className="text-neutral-900 font-bold">Kuri</strong> directly to your home screen for quick 1-tap expense tracking and zero loading delays.
-                  </p>
-                </div>
-              )}
-
-              {/* Action Buttons */}
-              <div className="mt-4 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowInstallModal(false)}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 cursor-pointer"
-                  style={{
-                    background: "var(--neu-bg)",
-                    boxShadow: "var(--neu-raised-sm)",
-                  }}
-                >
-                  Maybe Later
-                </button>
-
-                {isIOS ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowInstallModal(false)}
-                    className="btn-primary flex-1 !py-2.5 !rounded-xl text-xs font-bold"
-                  >
-                    Got It!
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={installedSuccess}
-                    onClick={handleDirectInstallConfirm}
-                    className="btn-primary flex-1 !py-2.5 !rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                  >
-                    {installedSuccess ? (
-                      <>
-                        <CheckCircle2 size={14} className="text-emerald-300" />
-                        <span>Installed!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Download size={14} />
-                        <span>Add to Home Screen</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      <dialog ref={dialog} aria-labelledby="install-title" className="install-sheet"
+        onCancel={() => setOpen(false)} onClick={e => { if (e.target === dialog.current) setOpen(false) }}>
+        <div>
+          <div className="welcome-row">
+            <h2 id="install-title">Install Kuri</h2>
+            <button aria-label="Close" onClick={() => setOpen(false)}><X /></button>
+          </div>
+          <p>{isIOS ? "In Safari, tap Share, then Add to Home Screen. Tap Add to confirm." :
+            "Add Kuri to your device for quick access to your budget."}</p>
+          <div className="welcome-buttons">
+            {!isIOS && <button className="welcome-primary" onClick={async () => {
+              await promptInstall()
+              setOpen(false)
+            }}><Download size={18} /> Install</button>}
+            <button onClick={() => setOpen(false)}>{isIOS ? "Got it" : "Maybe later"}</button>
+          </div>
+        </div>
+      </dialog>
     </>
   )
 }

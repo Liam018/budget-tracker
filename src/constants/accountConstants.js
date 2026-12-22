@@ -126,3 +126,49 @@ export const ACCOUNT_MODAL_TABS = [
   { id: "custom", label: "Custom Details", icon: Plus },
 ]
 
+/**
+ * Built-in bank & e-wallet logos stored in public/logos/
+ */
+export const INSTITUTION_LOGO_MAP = {
+  gcash: "/logos/gcash.png",
+  maya: "/logos/maya.png",
+  paymaya: "/logos/maya.png",
+  shopeepay: "/logos/shoppee.png",
+  shopee: "/logos/shoppee.png",
+  grabpay: "/logos/grab.png",
+  grab: "/logos/grab.png",
+  bdo: "/logos/bdo.png",
+  bpi: "/logos/bpi.png",
+  unionbank: "/logos/union.png",
+  "union bank": "/logos/union.png",
+  metrobank: "/logos/metrobank.png",
+  gotyme: "/logos/gotyme.png",
+  seabank: "/logos/seabank.png",
+  "cimb bank": "/logos/cimb.png",
+  cimb: "/logos/cimb.png",
+  "security bank": "/logos/security.jpg",
+  securitybank: "/logos/security.jpg",
+  landbank: "/logos/landbank.jpg",
+}
+
+/**
+ * Resolve a built-in logo path from an account's institution or name.
+ */
+export function getInstitutionLogo(institution, name) {
+  const candidates = [institution, name]
+    .filter(Boolean)
+    .map((v) => v.toString().trim().toLowerCase())
+
+  for (const val of candidates) {
+    if (INSTITUTION_LOGO_MAP[val]) return INSTITUTION_LOGO_MAP[val]
+  }
+
+  for (const val of candidates) {
+    for (const [key, logo] of Object.entries(INSTITUTION_LOGO_MAP)) {
+      if (val.includes(key)) return logo
+    }
+  }
+
+  return null
+}
+

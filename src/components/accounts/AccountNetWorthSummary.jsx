@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import { CountryFlag } from "../ui"
 import { formatCurrency } from "../../services/accountService"
+import { useAnimatedNumber } from "../../hooks/useAnimatedNumber"
 import { NEU } from "../../lib/neu"
 import { neuButtonHover, neuButtonTap } from "../../lib/animations"
 import { triggerHaptic } from "../../lib/haptics"
@@ -61,6 +62,10 @@ export default function AccountNetWorthSummary({
   const convertedAssets = totalAssets * multiplier
   const convertedLiabilities = totalLiabilities * multiplier
 
+  const animatedNetWorth = useAnimatedNumber(convertedNetWorth)
+  const animatedAssets = useAnimatedNumber(convertedAssets)
+  const animatedLiabilities = useAnimatedNumber(convertedLiabilities)
+
   const toggleMinimized = () => {
     setIsMinimized((prev) => {
       const next = !prev
@@ -110,7 +115,7 @@ export default function AccountNetWorthSummary({
             </span>
             {isMinimized ? (
               <p className="text-sm sm:text-base font-black text-neutral-800 tracking-tight font-mono tabular-nums truncate group-hover:text-brand-600 transition-colors">
-                {showBalance ? formatCurrency(convertedNetWorth, displayCurrency) : "••••••••"}
+                {showBalance ? formatCurrency(animatedNetWorth, displayCurrency) : "••••••••"}
               </p>
             ) : (
               <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-500">
@@ -133,7 +138,7 @@ export default function AccountNetWorthSummary({
                 }}
               >
                 <ArrowUpRight size={12} strokeWidth={2.6} />
-                <span>{showBalance ? formatCurrency(convertedAssets, displayCurrency) : "••••"}</span>
+                <span>{showBalance ? formatCurrency(animatedAssets, displayCurrency) : "••••"}</span>
               </div>
 
               {convertedLiabilities > 0 && (
@@ -146,7 +151,7 @@ export default function AccountNetWorthSummary({
                 >
                   <ArrowDownRight size={12} strokeWidth={2.6} />
                   <span>
-                    {showBalance ? formatCurrency(convertedLiabilities, displayCurrency) : "••••"}
+                    {showBalance ? formatCurrency(animatedLiabilities, displayCurrency) : "••••"}
                   </span>
                 </div>
               )}
@@ -224,7 +229,7 @@ export default function AccountNetWorthSummary({
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center flex-wrap gap-2.5">
                   <p className="text-3xl sm:text-4xl font-black text-neutral-800 tracking-tight font-mono tabular-nums truncate">
-                    {showBalance ? formatCurrency(convertedNetWorth, displayCurrency) : "••••••••••"}
+                    {showBalance ? formatCurrency(animatedNetWorth, displayCurrency) : "••••••••••"}
                   </p>
 
                   {onOpenCurrencyModal ? (
@@ -281,7 +286,7 @@ export default function AccountNetWorthSummary({
                       Total Assets
                     </p>
                     <p className="text-sm sm:text-base font-extrabold text-emerald-600 tracking-tight truncate font-mono tabular-nums">
-                      {showBalance ? formatCurrency(convertedAssets, displayCurrency) : "••••••••"}
+                      {showBalance ? formatCurrency(animatedAssets, displayCurrency) : "••••••••"}
                     </p>
                   </div>
                 </div>
@@ -302,7 +307,7 @@ export default function AccountNetWorthSummary({
                       Liabilities
                     </p>
                     <p className="text-sm sm:text-base font-extrabold text-rose-600 tracking-tight truncate font-mono tabular-nums">
-                      {showBalance ? formatCurrency(convertedLiabilities, displayCurrency) : "••••••••"}
+                      {showBalance ? formatCurrency(animatedLiabilities, displayCurrency) : "••••••••"}
                     </p>
                   </div>
                 </div>

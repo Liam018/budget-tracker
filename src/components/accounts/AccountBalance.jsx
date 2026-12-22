@@ -2,6 +2,7 @@ import { useState } from "react"
 import { MorphIcon } from "morphicons/react"
 import { Eye, EyeOff } from "lucide"
 import { formatCurrency } from "../../services/accountService"
+import { useAnimatedNumber } from "../../hooks/useAnimatedNumber"
 import { triggerHaptic } from "../../lib/haptics"
 
 /**
@@ -9,14 +10,20 @@ import { triggerHaptic } from "../../lib/haptics"
  * credit card liability status, and currency formatting.
  */
 export default function AccountBalance({
+  accountId,
   balance = 0,
   currency = "PHP",
   originalBalance,
   originalCurrency,
   isCredit = false,
 }) {
-  const [showBalance, setShowBalance] = useState(true)
+  const storageKey = accountId ? `bt_account_show_${accountId}` : null
+  const [showBalance, setShowBalance] = useState(() => {
+    if (!storageKey || typeof window === "undefined") return true
+    return localStorage.getItem(storageKey) !== "false"
+  })
   const numBalance = parseFloat(balance) || 0
+  const animatedBalance = useAnimatedNumber(numBalance)
   const showOriginal =
     originalBalance !== undefined &&
     originalCurrency &&
@@ -24,12 +31,18 @@ export default function AccountBalance({
 
   const toggleBalance = (e) => {
     e.stopPropagation()
-    setShowBalance((prev) => !prev)
+    setShowBalance((prev) => {
+      const next = !prev
+      if (storageKey) {
+        localStorage.setItem(storageKey, String(next))
+      }
+      return next
+    })
     triggerHaptic("light")
   }
 
   return (
-    <div className="text-right shrink-0">
+    <div className="text-right min-w-0 flex-1">
       <div className="flex items-center justify-end gap-1 mb-0.5">
         <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">
           {isCredit ? "Outstanding" : "Balance"}
@@ -51,7 +64,7 @@ export default function AccountBalance({
       </div>
 
       <p
-        className={`text-base sm:text-lg font-black tracking-tight font-mono tabular-nums ${
+        className={`text-base sm:text-lg font-black tracking-tight font-mono tabular-nums truncate ${
           isCredit
             ? "text-rose-600"
             : numBalance >= 0
@@ -59,7 +72,7 @@ export default function AccountBalance({
             : "text-rose-600"
         }`}
       >
-        {showBalance ? formatCurrency(numBalance, currency) : "••••••••"}
+        {showBalance ? formatCurrency(animatedBalance, currency) : "••••••••"}
       </p>
 
       {showOriginal && (

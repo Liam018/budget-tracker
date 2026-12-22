@@ -1,0 +1,73 @@
+@reference "tailwindcss";
+
+.footer {
+  @apply text-sm text-neutral-600;
+  background: var(--neu-bg);
+  overflow-wrap: anywhere;
+  /* Keep the last link above the floating mobile bar. */
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 40rem) {
+  .footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.container {
+  @apply mx-auto max-w-7xl;
+  width: min(90%, 76rem);
+  border-top: 1px solid #cdd2df;
+}
+
+.main {
+  @apply flex flex-wrap items-center justify-between gap-6 py-8 sm:py-10;
+}
+
+.brand {
+  @apply flex items-center gap-2 text-2xl font-extrabold tracking-tight text-neutral-800;
+}
+
+.brand img {
+  @apply size-9 object-contain;
+}
+
+.tagline {
+  @apply mt-2 leading-relaxed text-neutral-600;
+}
+
+.navigation,
+.links,
+.bottom {
+  @apply flex flex-wrap items-center;
+}
+
+.navigation {
+  @apply gap-x-10 gap-y-3;
+}
+
+.links {
+  @apply gap-x-5 gap-y-2;
+}
+
+.footer a {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold hover:text-indigo-800 hover:underline underline-offset-4;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-300;
+}
+
+.footer .signup {
+  @apply text-indigo-700;
+}
+
+.bottom {
+  @apply justify-between gap-x-4 border-t border-slate-300 pt-3;
+}
+
+.bottom a {
+  padding-inline: 1rem;
+  box-shadow: var(--neu-raised-sm);
+}
+
+.bottom small {
+  @apply text-sm text-neutral-600;
+}

@@ -26,7 +26,7 @@ export default function AccountCardMenu({
   const menuRef = useRef(null)
   const isArchived = Boolean(account?.is_archived)
 
-  // Close menu on outside pointerdown
+  // Close menu on outside pointerdown or Escape key
   useEffect(() => {
     if (!isOpen) return
     function handleClickOutside(e) {
@@ -34,8 +34,15 @@ export default function AccountCardMenu({
         onOpenChange?.(false)
       }
     }
+    function handleKeyDown(e) {
+      if (e.key === "Escape") onOpenChange?.(false)
+    }
     document.addEventListener("pointerdown", handleClickOutside)
-    return () => document.removeEventListener("pointerdown", handleClickOutside)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
   }, [isOpen, onOpenChange])
 
   return (

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion } from "motion/react"
 import { Archive, RotateCcw } from "lucide-react"
 import { NEU } from "../../lib/neu"
@@ -57,6 +57,41 @@ export default function AccountCard({
   }
 
   const isCredit = type === "credit_card"
+  const isInteractive = !is_archived && Boolean(onEdit)
+
+  // Brief subtle highlight pulse when the account balance changes after mount
+  const [justUpdated, setJustUpdated] = useState(false)
+  const prevBalanceRef = useRef(numBalance)
+
+  useEffect(() => {
+    if (prevBalanceRef.current === numBalance) return
+    prevBalanceRef.current = numBalance
+
+    let endTimer = null
+    const startTimer = setTimeout(() => {
+      setJustUpdated(true)
+      endTimer = setTimeout(() => setJustUpdated(false), 750)
+    }, 0)
+
+    return () => {
+      clearTimeout(startTimer)
+      if (endTimer) clearTimeout(endTimer)
+    }
+  }, [numBalance])
+
+  function handleCardClick(e) {
+    if (!isInteractive) return
+    if (e.target.closest("button")) return
+    onEdit(account)
+  }
+
+  function handleCardKeyDown(e) {
+    if (!isInteractive || e.target !== e.currentTarget) return
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault()
+      onEdit(account)
+    }
+  }
 
   return (
     <motion.div
@@ -84,22 +119,37 @@ export default function AccountCard({
       {/* ── Neumorphic Card Shell ── */}
       <motion.div
         whileHover={
-          canHover
+          canHover && !is_archived
             ? {
                 y: -3,
                 transition: { duration: 0.18, ease: "easeOut" },
               }
             : undefined
         }
-        whileTap={{
-          scale: 0.988,
-          transition: { duration: 0.08, ease: "easeIn" },
-        }}
+        whileTap={
+          isInteractive
+            ? {
+                scale: 0.988,
+                transition: { duration: 0.08, ease: "easeIn" },
+              }
+            : undefined
+        }
+        onClick={handleCardClick}
+        onKeyDown={handleCardKeyDown}
+        role={isInteractive ? "button" : undefined}
+        tabIndex={isInteractive ? 0 : undefined}
+        aria-label={isInteractive ? `Edit ${name}` : undefined}
         style={{
           background: NEU.bg,
-          boxShadow: NEU.raised,
+          boxShadow: is_archived ? NEU.raisedSm : NEU.raised,
         }}
-        className="relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-50 sm:min-h-52.5 flex flex-col justify-between transition-shadow duration-200 hover:shadow-(--neu-raised-hover)"
+        className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 min-h-50 sm:min-h-52.5 flex flex-col justify-between transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ${
+          justUpdated ? "ring-2 ring-brand-500/40" : ""
+        } ${
+          is_archived
+            ? "opacity-80"
+            : `${isInteractive ? "cursor-pointer " : ""}hover:shadow-(--neu-raised-hover)`
+        }`}
       >
         {/* ── Internal Background Clip Layer (Watermarks & Color Wash) ── */}
         <div className="absolute inset-0 overflow-hidden rounded-2xl sm:rounded-3xl pointer-events-none z-0">
@@ -142,13 +192,19 @@ export default function AccountCard({
           {/* Brand Icon Cavity & Identity */}
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm border border-white/40 transition-transform duration-200"
+              className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm border border-white/40 transition-transform duration-200 overflow-hidden"
               style={{
                 background: color || "#863bff",
                 boxShadow: `0 4px 12px -2px ${color || "#863bff"}55`,
               }}
             >
-              <AccountBrandIcon icon={icon} size={20} strokeWidth={2.4} />
+              <AccountBrandIcon
+                icon={icon}
+                institution={institution}
+                name={name}
+                size={20}
+                strokeWidth={2.4}
+              />
             </div>
 
             <div className="min-w-0">
@@ -196,6 +252,7 @@ export default function AccountCard({
         <div className="relative z-10 pt-3 border-t border-neutral-300/40 flex items-end justify-between gap-3">
           <AccountChip color={color} />
           <AccountBalance
+            accountId={account?.id}
             balance={effectiveBalance}
             currency={effectiveCurrency}
             originalBalance={effectiveCurrency !== currency ? numBalance : undefined}

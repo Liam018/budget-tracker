@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react"
 
 const KURI_QUOTES = [
   "I've got an eye on your budget!",
   "Peek-a-boo! No leaks detected.",
   "Smart, not kuripot.",
   "I see you! Let's build your savings.",
-  "Safe locked and choices protected.",
+  "One small step toward your goal.",
   "Guarding cash flow across all your wallets.",
   "Tracking every peso with intention.",
 ]
@@ -14,12 +14,15 @@ const KURI_QUOTES = [
 const KURI_RAPID_QUOTES = [
   "Haha, that tickles the combination dial!",
   "Whoa—rapid-fire audit! Still zero leaks!",
-  "Easy on the vault! Your pesos are 100% safe.",
+  "Easy on the vault! Easy on the dial!",
   "Maximum security mode: ACTIVATED!",
 ]
 
 export function PeekingKuri({ onPoke, pokePulse = false }) {
   const containerRef = useRef(null)
+  const visible = useInView(containerRef)
+  const reduceMotion = useReducedMotion()
+  const active = visible && !reduceMotion
   const visorRef = useRef(null)
 
   const [lookOffset, setLookOffset] = useState({ x: 0, y: 0 })
@@ -77,10 +80,15 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
     }
   }, [])
 
-  // Set initial attentive glance on mount
+  // Restore the idle pose if scrolling away interrupted a blink or glance.
   useEffect(() => {
-    applyIdleGlance()
-  }, [applyIdleGlance])
+    if (!visible) return
+    const frame = requestAnimationFrame(() => {
+      if (eyeStateRef.current === "blink") updateEyeState("normal")
+      applyIdleGlance()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [visible, applyIdleGlance, updateEyeState])
 
   // ── 1. Pointer & Touch Tracking ──────────────────────────────────────────
   const handlePointer = useCallback(
@@ -129,6 +137,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
   )
 
   useEffect(() => {
+    if (!active) return
     function onMouseMove(e) {
       handlePointer(e.clientX, e.clientY)
     }
@@ -155,10 +164,11 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
       window.removeEventListener("touchstart", onTouchStart)
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
     }
-  }, [handlePointer])
+  }, [active, handlePointer])
 
   // ── 2. Natural Organic Blinking (Safe from overwriting "happy" eyes) ─────
   useEffect(() => {
+    if (!active) return
     function scheduleBlink(delay = Math.random() * 3200 + 2600) {
       if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current)
 
@@ -199,7 +209,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
     return () => {
       if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current)
     }
-  }, [updateEyeState])
+  }, [active, updateEyeState])
 
   // ── 3. Tap / Poke Interaction (Protected Against Double-Firing) ──────────
   const triggerPoke = useCallback(
@@ -246,7 +256,9 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
       }
 
       // Choose regular quote vs. rapid-tap easter egg quote
-      if (isCombo) {
+      if (!notifyParent) {
+        setBubbleText("coffee")
+      } else if (isCombo) {
         const rapidQuote =
           KURI_RAPID_QUOTES[
             rapidQuoteIndexRef.current % KURI_RAPID_QUOTES.length
@@ -315,12 +327,12 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-140 flex flex-col items-center select-none"
+      className="peeking-kuri relative w-full max-w-140 flex flex-col items-center select-none"
     >
       {/* ── Top Floating Speech Bubble (Appears on click/tap) ──────────────── */}
-      <div className="min-h-11 flex items-center justify-center w-full px-2 mb-2 z-30 pointer-events-none">
+      <div aria-live={bubbleText === "coffee" ? "off" : "polite"} className="peeking-speech min-h-11 flex items-center justify-center w-full px-2 mb-2 z-30 pointer-events-none">
         <AnimatePresence mode="wait">
-          {bubbleText && (
+          {bubbleText && (bubbleText !== "coffee" || pokePulse) && (
             <motion.div
               key={pokeCount}
               initial={{ opacity: 0, y: 6, scale: 0.94 }}
@@ -330,7 +342,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
               className="pointer-events-auto relative bg-white/95 backdrop-blur-md text-neutral-800 border border-slate-200/90 shadow-[0_12px_32px_rgba(45,46,126,0.14),0_2px_8px_rgba(0,0,0,0.04)] rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5 max-w-xs sm:max-w-sm text-center"
             >
               <p className="text-xs sm:text-[13px] font-semibold tracking-tight text-neutral-800 leading-snug">
-                {bubbleText}
+                {bubbleText === "coffee" ? "Coffee logged in Cash. Enjoy it!" : bubbleText}
               </p>
               {/* Organic curved speech tail */}
               <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
@@ -360,7 +372,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
 
       {/* ── Mascot Stage (Clean floating shelf, no card box) ── */}
       <div
-        className="relative w-full max-w-70 xs:max-w-[320px] sm:max-w-95 lg:max-w-115 xl:max-w-120 h-45 xs:h-[205px] sm:h-62.5 lg:h-75 xl:h-80 flex items-end justify-center cursor-pointer touch-manipulation group focus:outline-none"
+        className="relative w-full max-w-70 xs:max-w-[320px] sm:max-w-95 lg:max-w-115 xl:max-w-120 h-45 xs:h-[205px] sm:h-62.5 lg:h-75 xl:h-80 flex items-end justify-center cursor-pointer touch-manipulation group rounded-3xl"
         onClick={handlePokeKuri}
         role="button"
         tabIndex={0}
@@ -427,7 +439,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
           <g clipPath="url(#kuriDividerClip)">
             <g
               style={{
-                transform: `translateY(${isDucking ? 68 : 0}px) rotate(${headTilt}deg)`,
+                transform: `translateY(${isDucking && !reduceMotion ? 68 : 0}px) rotate(${headTilt}deg)`,
                 transformOrigin: "130px 150px",
                 transition: "transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
@@ -648,7 +660,7 @@ export function PeekingKuri({ onPoke, pokePulse = false }) {
           ════════════════════════════════════════════════════════════════ */}
           <g
             style={{
-              transform: `translateY(${isDucking ? 20 : 0}px)`,
+              transform: `translateY(${isDucking && !reduceMotion ? 20 : 0}px)`,
               transition: "transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)",
             }}
           >
