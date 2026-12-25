@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "src/assets/kuri-logo-2.png",
+      "src/assets/vaulty-reference.png",
+      "src/features/welcome/PeekingKuri.jsx",
+      "src/features/welcome/WelcomeRoVaultSection.jsx",
+      "src/features/welcome/useWelcomeDemo.js",
+      "src/features/welcome/welcome.css",
+      "src/index.css",
+      "index.html",
+      "package.json"
+    ],
+    "assetActions": [
+      {
+        "asset": "src/assets/kuri-logo-2.png",
+        "action": "protect",
+        "reason": "The existing indigo rounded-square mark contains Kuri’s white robot silhouette, antenna and vault dial. Preserve its artwork, proportions and colors."
+      },
+      {
+        "asset": "Kuri the Ro-Vault",
+        "action": "protect",
+        "reason": "The interactive mascot connects the identity to budgeting feedback and gives the product a recognizable personality."
+      },
+      {
+        "asset": "Inter typography in index.html and src/index.css",
+        "action": "preserve",
+        "reason": "The established family supports the anchor’s bold grotesque typography and readable financial figures."
+      },
+      {
+        "asset": "Welcome palette in src/features/welcome/welcome.css and src/index.css",
+        "action": "preserve",
+        "reason": "The existing indigo, navy, cool neutrals and transaction colors provide established functional meanings."
+      },
+      {
+        "asset": "Welcome surface styling in src/features/welcome/welcome.css",
+        "action": "evolve",
+        "reason": "Simplify raised and inset treatments into flatter surfaces with selective depth for interactive controls, matching the requested clean design."
+      },
+      {
+        "asset": "src/features/welcome/useWelcomeDemo.js",
+        "action": "preserve",
+        "reason": "The existing sample transactions and connected financial values provide authentic product content."
+      },
+      {
+        "asset": "Lucide React and Motion dependencies in package.json",
+        "action": "preserve",
+        "reason": "The installed libraries already support consistent functional icons and accessible interaction feedback."
+      },
+      {
+        "asset": "Welcome photography treatment",
+        "action": "create",
+        "reason": "The anchor calls for dark, directional photography with substantial negative space. The existing identity does not define this treatment."
+      }
+    ],
+    "lockedDecisions": [
+      "Keep the Kuri name, original logo artwork and existing Ro-Vault character.",
+      "Use Inter as the sole designed typeface.",
+      "Preserve #edf0f7 canvas, #202443 ink, #49556c muted text, #4338ca accent and #d6dce8 divider.",
+      "Reserve #047857 for credits and #b83250 for debits, accompanied by signs or descriptive text.",
+      "Keep Philippine peso formatting, tabular figures and explicit sample-data identification.",
+      "Preserve the friendly English voice and established Filipino expressions.",
+      "Use the inspected fabrica-01-hero desktop and mobile images as the visual anchor. The team and about references supply composition and density only.",
+      "Keep registration, sign-in, demo, installation, sound and mascot interactions accessible and recognizable.",
+      "Limit this design system to the welcome experience."
+    ],
+    "assumptions": [
+      "The existing identity is sufficiently established to extend without rebranding.",
+      "The anchor’s near-black photography and white typography can coexist with Kuri’s light product interface. A separate dark application theme is unnecessary.",
+      "Use Kuri indigo in the anchor’s solid pill-button treatment to retain brand recognition.",
+      "Apply the anchor’s monumental typography to the Kuri name and preserve the existing two-sentence product promise as readable supporting display copy.",
+      "The two desktop-only references require responsive interpretation using the anchor’s mobile proportions and spacing.",
+      "The proposed photographic treatment and paired mascot-and-balance presentation have no measured recognition evidence."
+    ]
+  },
+  "creativeDirection": {
+    "summary": "Give Kuri a clean editorial presence through oversized, tightly set Inter, dark directional photography, generous open space and precise financial information. Let the familiar robot bring warmth to the otherwise restrained composition.",
+    "traits": [
+      {
+        "quality": "Confident, with monumental lettering and short declarative statements",
+        "boundary": "Avoid oversized paragraphs, shouting capitals and exaggerated promises."
+      },
+      {
+        "quality": "Clear, with aligned peso figures and a distinct hierarchy between actions and explanations",
+        "boundary": "Avoid dense dashboard decoration and competing calls to action."
+      },
+      {
+        "quality": "Warm, through Kuri’s expressions and everyday Filipino spending language",
+        "boundary": "Avoid childish typography, excessive jokes and decorative mascot repetition."
+      },
+      {
+        "quality": "Tactile, through natural light, visible material texture and rounded photographic frames",
+        "boundary": "Avoid glossy artificial gradients, glass effects and heavy embossed panels."
+      }
+    ],
+    "productiveTension": "Pair the visual confidence of a large monochrome editorial composition with the approachable personality of a small robot helping someone understand their next purchase.",
+    "signatureDevice": {
+      "description": "A compact paired white panel inspired by the anchor’s adjoining portrait and information card. Kuri occupies the visual half while a live peso amount and its explanation occupy the adjoining half.",
+      "status": "candidate",
+      "invariants": [
+        "Use the existing Ro-Vault character with its recognizable face and vault details.",
+        "Keep the two rounded white surfaces visually joined with a narrow seam.",
+        "Give the peso amount the strongest hierarchy inside the information half.",
+        "Keep the sample-data label visible and the monetary value synchronized with the demo.",
+        "Use indigo for the relevant action or progress indicator.",
+        "Preserve the side-by-side relationship on mobile while allowing the combined panel to expand across the available width."
+      ]
+    },
+    "restraint": "Reserve the paired mascot panel for moments where Kuri explains an actual financial state. Keep ordinary explanatory text directly on the canvas.",
+    "avoid": [
+      "Reference studio names, team portraits and unrelated agency content",
+      "Repeated floating cards and decorative financial widgets",
+      "Generic gradient blobs, glowing outlines and oversized shadows",
+      "Decorative plus signs that resemble available controls",
+      "Unnecessary badges, uppercase eyebrows and ornamental divider grids",
+      "Invented customer proof or financial outcomes"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "Light Canvas",
+      "value": "#EDF0F7",
+      "usage": "Dominant. canvas token in the light theme."
+    },
+    {
+      "name": "Light Surface",
+      "value": "#FDFDFF",
+      "usage": "Dominant. surface token in the light theme."
+    },
+    {
+      "name": "Light Surface alt",
+      "value": "#E3ECFD",
+      "usage": "Supporting. surface alt token in the light theme."
+    },
+    {
+      "name": "Light Text",
+      "value": "#202443",
+      "usage": "Semantic. text token in the light theme."
+    },
+    {
+      "name": "Light Text muted",
+      "value": "#49556C",
+      "usage": "Semantic. text muted token in the light theme."
+    },
+    {
+      "name": "Light Divider",
+      "value": "#D6DCE8",
+      "usage": "Semantic. divider token in the light theme."
+    },
+    {
+      "name": "Light Control border",
+      "value": "#616978",
+      "usage": "Semantic. control border token in the light theme."
+    },
+    {
+      "name": "Light Accent",
+      "value": "#4338CA",
+      "usage": "Sparse accent. accent token in the light theme."
+    },
+    {
+      "name": "Light Accent hover",
+      "value": "#341BB2",
+      "usage": "Semantic. accent hover token in the light theme."
+    },
+    {
+      "name": "Light On accent",
+      "value": "#FFFFFF",
+      "usage": "Semantic. on accent token in the light theme."
+    },
+    {
+      "name": "Light Accent text",
+      "value": "#4338CA",
+      "usage": "Sparse accent. accent text token in the light theme."
+    },
+    {
+      "name": "Light Focus ring",
+      "value": "#4338CA",
+      "usage": "Semantic. focus ring token in the light theme."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Inter",
+      "source": "Existing project declaration in src/index.css and Google Fonts stylesheet in index.html. Official family and license at https://github.com/google/fonts/tree/main/ofl/inter.",
+      "roles": [
+        "Monumental brand display at 800 weight with -0.075em tracking and 0.88 line height",
+        "Sentence-case headlines at 700 or 800 weight with -0.055em tracking and 1.02 line height",
+        "Supporting headlines and financial amounts at 600 or 700 weight with -0.035em tracking",
+        "Body copy at 400 or 500 weight with 1.45 line height",
+        "Navigation and controls at 500 or 600 weight",
+        "Sentence-case labels at 600 weight with -0.01em tracking",
+        "Tabular lining figures for peso amounts, percentages and comparisons"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "interfaceDirection": "Use a near-full-width editorial canvas with a maximum content width of 100rem, an 8px outer media inset and responsive interior gutters. Follow a 4px spacing rhythm with 8, 12, 16, 24, 32, 48 and 64px increments. Keep ordinary prose within 48 characters per line when paired with media and 65 characters for longer explanations. Contrast expansive photographic areas with compact financial controls. Use oversized, tightly tracked Inter in natural case, with sentence-ending periods and intentional line breaks. Keep the Kuri name intact on one line. Use one label treatment throughout, sentence-case Inter at 600 weight without a badge background. Use small Lucide icons for functional actions only. Place white media and data panels on the existing cool canvas with 16px corners, 16–24px internal padding and no default shadow. Use 12px corners for nested media and controls, 28px corners for large frames and fully rounded buttons. Keep borders limited to fields, meaningful row separations and control boundaries. Use indigo for primary actions, selected tabs, focus and recurring budget progress. Use white text over sufficiently dark photography and add a localized dark scrim where contrast requires it. Keep secondary controls transparent with a current-color outline. Hover darkens the fill or adds a subtle neutral tint, press moves the control down 1px, and keyboard focus receives a 3px indigo ring with a 3px offset and white separation on dark media. Disabled controls retain readable text and visibly lose interactive emphasis. Selected controls combine color with weight and an accessible selected state. Maintain at least 44px touch targets. Avoid wrapping ordinary prose in panels.",
+  "designTokens": {
+    "typeScale": {
+      "display": "clamp(5.75rem, 14.5vw + 2rem, 16rem)",
+      "h1": "clamp(2.5rem, 3.5vw + 1rem, 4.5rem)",
+      "h2": "clamp(2.25rem, 3vw + 1rem, 4.25rem)",
+      "h3": "clamp(1.375rem, 0.7vw + 1rem, 1.75rem)",
+      "body": "clamp(1rem, 0.35vw + 0.9rem, 1.25rem)",
+      "small": "0.9375rem",
+      "label": "0.875rem"
+    },
+    "radius": {
+      "scale": [
+        "12px",
+        "16px",
+        "28px"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "clamp(4rem, 8vw, 8rem)",
+      "gutter": "clamp(1.5rem, 3vw, 3.5rem)",
+      "stack": "clamp(1rem, 1.6vw, 1.5rem)"
+    },
+    "buttons": {
+      "primary": "Fully rounded solid #4338ca pill, white sentence-case Inter 600 label, 44px minimum height, 20px horizontal padding and a small trailing white dot when space permits. Darken on hover and retain a visible focus ring.",
+      "secondary": "Fully rounded transparent pill, 1px current-color outline, navy text on light surfaces or white text over dark media, sentence-case Inter 600 label, 44px minimum height and 20px horizontal padding. Add a subtle contrasting tint on hover."
+    },
+    "surfaces": "Begin with a slim light navigation surface and a dominant rounded dark photographic field containing white typography and a compact white interactive panel. Return to the pale #edf0f7 canvas for supporting content, using white only for coherent data, interaction or media units. Keep subsequent photography dark within its own rounded frame. Maintain light surrounding surfaces through the footer. Use 16px card corners, 16–24px padding, 12px nested media corners and 28px large-frame corners. Favor flat surfaces with narrow seams and minimal borders. Reserve shallow inset depth for active input states. No repeating dark bands, decorative gradients or blanket card shadows."
+  },
+  "imageDirection": {
+    "summary": "Use naturally lit, low-saturation photography with strong diagonal light, deep shadows and quiet negative space. Preserve Kuri’s original colors and use accurate interactive product views to explain the app.",
+    "subjects": [
+      "Everyday Philippine budgeting settings with a phone, wallet, receipt or familiar purchase in a naturally lit environment",
+      "Dark architectural or tabletop surfaces with a clear shaft of daylight and room for white typography",
+      "The existing Kuri the Ro-Vault character responding to sample financial actions",
+      "Accurate Kuri product views showing peso balances, transactions, spending limits and savings progress"
+    ],
+    "treatment": "Use wide, near-monochrome photographs with visible natural texture and large shadow areas. Preserve the anchor’s rounded, almost edge-to-edge framing. Compose separate desktop and portrait crops so the area behind text remains quiet and legible. Keep financial details readable through live HTML or genuine product captures. Retain the colorful mascot against a clean white panel. Use Lucide for controls and simple truthful charts for financial data. Check image provenance, crop quality and foreground contrast before use.",
+    "avoid": [
+      "Copying the reference studio’s portraits, names or wordmarks",
+      "Generic office portraits or staged financial success imagery",
+      "Bank logos used as implied endorsements",
+      "Fabricated bank interfaces, balances presented as real accounts or illegible generated screen text",
+      "Ornamental SVG illustrations, floating coins and decorative charts",
+      "Heavy color grading that alters Kuri’s logo or mascot"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Use three related reveal types called Rise, Media and Sequence. Pair visible, one-time entrances with immediate financial feedback. Use the installed Motion library where useful and native scrolling throughout. Default to visible content, respect reduced motion and preserve the selected reference geometry.",
+    "principles": [
+      "Rise establishes the opening hierarchy on a fresh top-of-page load. Move the display lettering and supporting promise from 20px below to their resting positions while increasing opacity over 550–700ms with cubic-bezier(0.22,1,0.36,1), staggered by 80ms. Keep restored-scroll and reduced-motion states immediately visible.",
+      "Media introduces the relationship between the opening photograph and paired Kuri panel on initial load. Bring the photograph from 1.025 scale to its final crop inside its existing frame, then move the panel 16px horizontally into place over 600–800ms with a smooth ease-out and 100ms offset. Reduced motion shows the final crop and panel immediately.",
+      "Sequence helps visitors scan related budgeting benefits when their individual group first approaches the viewport. Move sibling items 12px horizontally toward their aligned positions while increasing opacity over 450–600ms with a strong ease-out, staggering by 70ms up to 210ms total. Reduced motion shows all siblings immediately.",
+      "Media reveals a later product or mascot visual when its individual frame first approaches the viewport. Ease the inner image from 1.02 scale to its resting crop and reveal its accompanying description with a short opacity transition over 500–700ms using cubic-bezier(0.22,1,0.36,1). Reduced motion preserves the final frame immediately.",
+      "Control feedback confirms pointer, keyboard and touch actions. Transition button fill, navigation emphasis, menu visibility and disclosure icons over 120–200ms with a direct ease-out. Apply a 1px press translation only while active. Reduced motion applies state changes immediately.",
+      "Demo feedback connects a selected tab or transaction to its affected values. On activation, update selection immediately, crossfade the corresponding panel and interpolate changed balances or progress over 160–250ms with a smooth ease-out. Announce the final financial value once and show it immediately under reduced motion.",
+      "Mascot feedback acknowledges a deliberate interaction or budget change. Coordinate Kuri’s expression with the updated message over 160–250ms using a gentle ease-out. Preserve optional sound and haptic preferences. Reduced motion uses an immediate expression and message change.",
+      "Scroll stability keeps visible content readable during entry, restoration, resizing and rapid navigation. Use threshold 0 and a positive 120px bottom root margin for individual below-viewport groups, unobserve immediately and retain the completed state. Finish approaching groups within 450–700ms using the shared ease-out or resolve instantly when skipped, restored or reduced motion is enabled. Cancel only owned animations and disconnect observers during cleanup."
+    ],
+    "avoid": [
+      "transition: all",
+      "Scale-from-zero entrances",
+      "Global hidden reveal styles or hiding content already visible at initialization",
+      "Repeated reveals after scrolling backward, resizing or rerendering",
+      "Nested reveal transforms or transformed ancestors of sticky and fixed controls",
+      "Scroll-jacking, perpetual floating and animation-dependent interaction delays",
+      "Large animated filters, blur effects and layout shifts",
+      "Hover-only information and motion-only financial feedback",
+      "Stagger delays exceeding 240ms in total",
+      "Cancelling unrelated document animations",
+      "Treating static screenshots as motion verification. Build must verify the hero entrance, later reveals, rapid scrolling twice in both directions, mid-page restoration, resizing and reduced-motion changes during playback in a browser."
+    ]
+  },
+  "voice": {
+    "summary": "Write in clear, conversational English for Filipino users. Use familiar expressions such as “Smart, not kuripot.” Explain what changes after a purchase in concrete terms, keep peso amounts easy to scan and distinguish sample data from personal finances. Let Kuri encourage curiosity without judging spending. Preserve “Know your money. Own your choices.” and use direct actions such as “Get started free”, “Try the demo” and “Sign in”.",
+    "avoid": [
+      "Shaming people for spending or implying deprivation is the goal",
+      "Guaranteed savings, wealth promises and unsupported security claims",
+      "Invented usage statistics, testimonials or endorsements",
+      "Financial jargon where ordinary language works",
+      "Forced slang, excessive punctuation and constant mascot jokes",
+      "Vague calls to action that obscure registration or installation",
+      "Presenting illustrative balances as real financial records"
+    ]
+  }
+}

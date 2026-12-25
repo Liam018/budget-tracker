@@ -129,7 +129,7 @@ function Bills({ demo }) {
       <div className="welcome-line timeline" data-paid={paid}>This month<b>{paid ? "Paid" : "Due tomorrow"}</b></div>
       <div className="welcome-line timeline">Next payment<b>In one month</b></div>
       <p className="bill-balance">GCash balance · {pesos(demo.wallets.GCash)}</p>
-      <button className="welcome-primary" disabled={paid} onClick={() => demo.add(bill)}>
+      <button className="btn-primary welcome-primary" disabled={paid} onClick={() => demo.add(bill)}>
         {paid ? "Payment recorded" : "Pay ₱350 in demo"}
       </button>
     </>

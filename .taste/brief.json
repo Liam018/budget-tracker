@@ -1,0 +1,45 @@
+{
+  "originalRequest": "@welcomepage, can you rebuild it with a clean design",
+  "subject": "Kuri, a personal budgeting and expense-tracking app for Filipino users.",
+  "pageType": "landing_page",
+  "scope": "Redesign the existing responsive /welcome page, including its navigation, interactive product previews, content sections, registration prompts and footer. Keep the authenticated application outside the redesign.",
+  "primaryGoal": "Help visitors quickly understand Kuri, experience its budgeting tools and feel confident creating a free account.",
+  "audience": "Filipino individuals who want a straightforward way to manage pesos across cash, bank accounts and digital wallets.",
+  "offer": "Track spending, see combined balances, manage budgets, prepare for bills and plan savings with interactive guidance from Kuri the Ro-Vault.",
+  "primaryAction": "Get started free, linking to /register. Keep Try the demo and Sign in as secondary actions.",
+  "creativeControl": "Broad discretion to simplify the existing visual treatment, spacing, hierarchy, typography scale, product previews and responsive composition. Preserve Kuri’s recognizable identity and functional experience. Let selected references guide the final visual direction.",
+  "requiredContent": [
+    "Navigation: Kuri logo, Features, Live demo, Why Kuri, Meet Kuri, sound toggle, sign-in and free registration links, with accessible mobile navigation.",
+    "Hero: Introduce Kuri with the existing message 'Know your money. Own your choices.' Include free registration, a demo link and an interactive sample weekly budget with mascot feedback.",
+    "Budgeting philosophy: Retain the locally relevant 'Smart, not kuripot' message and explain combined wallets, informed spending and better budgeting habits.",
+    "Interactive product demo: Clearly identify sample data and preserve Quick add, Accounts, Budget, Cash flow, Bills and Savings tabs. Show peso balances, recent activity, spending limits, monthly cash flow, upcoming payments and savings progress.",
+    "Why Kuri comparison: Demonstrate how a single transaction updates the wallet, balance and monthly report compared with tracking changes manually.",
+    "Meet Kuri the Ro-Vault: Introduce the existing mascot with interactive moods, budgeting tips and feedback tied to the sample demo.",
+    "Closing invitation: Encourage visitors to start tracking their pesos, with free registration, sign-in and supported app installation options.",
+    "Sticky action bar and footer: Preserve contextual registration and installation actions, brand identity, section shortcuts, account links and return-to-top navigation."
+  ],
+  "constraints": [
+    "Preserve existing React routing, authenticated-user redirect, session-expiration notification and registration and login destinations.",
+    "Retain working demo state, mascot interactions, optional sound, haptic feedback, installation eligibility and iOS installation guidance.",
+    "Maintain responsive behavior, keyboard navigation, visible focus, accessible status announcements and reduced-motion preferences.",
+    "Keep peso formatting and Filipino financial context. Clearly distinguish sample financial data from personal account data.",
+    "Use selected visual references for each section’s desktop and mobile composition. Include restrained entrance and scroll animations, with useful transitions for demo tabs and changing financial values.",
+    "Avoid unsupported testimonials, financial performance claims and invented user statistics."
+  ],
+  "brandInputs": [
+    "Existing Kuri logo at src/assets/kuri-logo-2.png, used by WelcomeNavbar.jsx.",
+    "Existing Kuri the Ro-Vault interactive mascot, featured in WelcomeHeroSection.jsx and WelcomeRoVaultSection.jsx.",
+    "Inter with system sans-serif fallbacks and a pale blue-gray #edf0f7 background, defined in src/index.css.",
+    "Existing welcome palette from src/features/welcome/welcome.css includes dark navy #202443, muted slate #49556c, indigo #4338ca, green credit #047857 and rose debit #b83250.",
+    "Current welcome styling uses soft raised and inset surfaces, bold tightly spaced headings, tabular financial figures and a friendly Filipino voice, as established by welcome.css and the welcome components."
+  ],
+  "assumptions": [
+    "The requested welcome page is src/pages/WelcomePage.jsx and its components under src/features/welcome.",
+    "Clean design means clearer hierarchy, generous whitespace, fewer competing decorative elements and more readable financial information.",
+    "Retain the existing six substantive content sections because this is a focused redesign with a complete product introduction and interactive demonstration. Additional marketing sections would add unnecessary length.",
+    "Existing brand colors and typography are starting points for refinement. No replacement brand identity is requested.",
+    "Preserve the existing English copy and Filipino expressions, allowing concise editorial improvements."
+  ],
+  "unresolved": [],
+  "explicitAnswers": []
+}

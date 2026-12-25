@@ -9,8 +9,7 @@ const benefits = [
 export function WelcomePhilosophySection() {
   return (
     <section id="features" className="welcome-wrap welcome-principles welcome-section">
-      <h2>Smart, <em>not kuripot.</em></h2>
-      <p>Keep the things you love in your budget. Know when you can afford them.</p>
+      <h2 className="sr-only">What you can do with Kuri</h2>
       <div className="benefits">
         {benefits.map(([Icon, title, detail]) => (
           <div key={title}>

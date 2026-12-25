@@ -10,12 +10,10 @@ const links = [
 
 export function WelcomeNavbar({ soundEnabled, onToggleSound }) {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState("")
   useEffect(() => {
     const sections = links.map(([id]) => document.getElementById(id)).filter(Boolean)
     function update() {
-      setScrolled(window.scrollY > 8)
       const current = sections.find(section => {
         const { top, bottom } = section.getBoundingClientRect()
         return top <= 110 && bottom > 110
@@ -31,7 +29,7 @@ export function WelcomeNavbar({ soundEnabled, onToggleSound }) {
   const MenuIcon = open ? X : Menu
 
   return (
-    <header className="welcome-header" data-scrolled={scrolled}
+    <header className="welcome-header"
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
       onKeyDown={e => {
         if (open && e.key === "Escape") {
@@ -48,7 +46,7 @@ export function WelcomeNavbar({ soundEnabled, onToggleSound }) {
             <Sound size={19} aria-hidden="true" />
           </button>
           <Link className="welcome-secondary" to="/login">Sign in</Link>
-          <Link className="welcome-primary" to="/register">Get started free</Link>
+          <Link className="btn-primary welcome-primary" to="/register">Get started free</Link>
           <button className="welcome-toggle" ref={toggle} aria-label="Menu" aria-expanded={open}
             aria-controls="welcome-menu" onClick={() => setOpen(!open)}>
             <MenuIcon size={22} aria-hidden="true" />

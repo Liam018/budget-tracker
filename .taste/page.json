@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Kuri | Know your money. Own your choices.",
+    "route": "/welcome",
+    "description": "Track your pesos across cash, bank accounts and digital wallets. Try Kuri’s sample budget, explore spending limits and plan your savings before creating a free account."
+  },
+  "architecture": {
+    "contract": "This page helps Filipino visitors decide whether Kuri fits their everyday budgeting needs by letting them experience a realistic sample budget. The business outcome is free account registration through Get started free at /register.",
+    "mode": "persuade_convert",
+    "novelty": "medium",
+    "grid": "Use one 12-column grid inside the approved 100rem maximum width, with the brand gutter and 8px outer media inset. Collapse to eight columns from 768px through 1199px and four columns below 768px. Use quarter-width alignment points for supporting content, half-width editorial groups and narrow seams between related media units. Reference measurements describe proportional targets within this grid.",
+    "signatureRule": "Anchor the oversized Kuri name at the upper left of a near-full-width photograph. Balance it with a short right-aligned information group and a joined mascot-and-balance panel at the lower right. Preserve the panel’s approximately 38:62 visual-to-information split. On compact screens, keep the two parts joined and expand the panel across the available width.",
+    "rhythm": "Move from a spacious photographic introduction to everyday budgeting examples, a concentrated interactive demo, a connected transaction comparison, mascot guidance and a short registration invitation. Finish with navigational utilities. Preserve the existing six substantive sections because this is a focused welcome-page redesign. Additional promotional sections would repeat existing information. Use the approved section spacing, stack, typography, controls and surfaces throughout."
+  },
+  "navigation": [
+    {
+      "label": "Kuri",
+      "target": "#hero"
+    },
+    {
+      "label": "Features",
+      "target": "#features"
+    },
+    {
+      "label": "Live demo",
+      "target": "#demo"
+    },
+    {
+      "label": "Why Kuri",
+      "target": "#comparison"
+    },
+    {
+      "label": "Meet Kuri",
+      "target": "#ro-vault"
+    },
+    {
+      "label": "Sign in",
+      "target": "/login"
+    },
+    {
+      "label": "Get started free",
+      "target": "/register"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "reference-navigation",
+    "layout": "Follow fabrica-01-hero. The 1505×1045 desktop reference has a slim navigation strip occupying 6% of image height, with the identity at x=2.6%, evenly distributed links near x=22%, 40%, 58% and 74%, and a two-line menu at x=93%. The 866×1817 mobile reference retains only the identity and menu in its top 6.6%. Use the original Kuri logo beside its name. Keep the four editorial links distributed across the desktop row. Place sound and account actions in the accessible menu to preserve the reference spacing, with the primary registration action also visible in the hero. Allow direct account links alongside the menu only when sufficient width remains.",
+    "behavior": [
+      "Keep the header sticky with a stable height and a light background. Offset anchor destinations by the measured header height.",
+      "The menu exposes all section links, Sign in, Get started free and the current sound setting.",
+      "Use an accessible menu disclosure with an expanded state, Escape dismissal, outside-click dismissal and focus restoration. Close after navigation.",
+      "Mark the current section link with aria-current and visible emphasis independent of color.",
+      "Preserve the stored kuri_sound preference. Offer Turn sound on and Turn sound off with the existing feedback behavior.",
+      "Animate navigation emphasis, menu opacity and the menu icon over 180ms with ease-out. Apply final states immediately under reduced motion.",
+      "Preserve the existing contextual sticky action bar after the hero leaves view. Hide it while the live preview is visible and when it would duplicate or obscure the closing actions."
+    ],
+    "transformation": {
+      "compact": "Use a 56–64px row with the original mark and Kuri at left and the two-line menu at right. Present navigation, account actions and sound in one readable disclosure below the row.",
+      "medium": "Keep the identity and menu at opposite ends. Show section links only when all four fit without wrapping or reducing touch targets.",
+      "expanded": "Use a roughly 64px row with the identity, four distributed anchors and right-aligned menu. Keep the photograph immediately below the row."
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "layoutFamily": "hero",
+      "layoutCases": [
+        "fabrica-01-hero"
+      ],
+      "referenceDirectionId": "fabrica-01-hero",
+      "purpose": "Introduce Kuri through one familiar spending decision and make registration immediately available.",
+      "userQuestion": "How can Kuri help me understand what I can still spend this week?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "src/features/welcome/WelcomeHeroSection.jsx contains the existing product promise, registration link, demo link and coffee interaction.",
+        "src/features/welcome/useWelcomeDemo.js establishes a ₱1,500 weekly limit, ₱1,000 spent and a ₱120 cash coffee purchase.",
+        "src/features/welcome/PeekingKuri.jsx supplies the existing interactive mascot."
+      ],
+      "copy": {
+        "heading": "Kuri",
+        "body": [
+          "Know your money. Own your choices."
+        ],
+        "callsToAction": [
+          {
+            "label": "Get started free",
+            "target": "/register"
+          },
+          {
+            "label": "Try the demo",
+            "target": "#demo"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1505×1045. Below the navigation, one photograph spans x=0.5–99.5% and y=6–99%, approximately 1.53:1. Overlay a single-line display heading at x=4%, y=15%, within a 54%-wide, 19%-high box. Keep Kuri at the approved display scale without stretching the shorter name. Place the two-sentence promise immediately below, aligned to the heading’s trailing edge within the left group. At x=74%, y=23%, use four short linked lines occupying approximately 21% width: Track spending, Check balances, Set a weekly limit, Plan savings. These open the corresponding demo views. Preserve the broad quiet center of the photograph. Place the two registration and demo actions at the lower left in the reference’s copy position, around x=3%, y=84%. Replace the lower-right portrait unit with the existing mascot and a live sample budget occupying x=73–97%, y=72–91%, approximately 38:62 internally. Permit a minimum width of 340px and extra height for accessible controls. Show Sample budget, ₱500 left this week, ₱1,500 weekly limit, indigo progress and Log ₱120 coffee. After logging, show ₱380 left this week, Undo coffee and See your updated budget. Omit decorative crosshairs, floating transaction chips and the duplicate copyright. Mobile reference 866×1817. One portrait photograph covers x=1–99%, y=6.6–98.6%, approximately 0.51:1. The one-line name starts at x=7%, y=14%, within 84% width, followed by the left-aligned promise. Right-align the four demo shortcuts at x=46–93%, y=33–44%. Place the paired panel at x=6–95%, y=51–73%, maintaining the adjacent mascot and financial information. Put the primary and secondary actions in the lower-left area at y=80–94%. Allow the frame to grow for long values and text zoom.",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "load",
+        "behavior": "On a fresh top-of-page visit, use Rise for the name and promise with 20px vertical travel and an 80ms stagger. Use Media on the independent photograph layer from scale 1.025 to 1. Introduce the joined panel from 16px to the right after 100ms. Keep controls usable throughout. Skip the entrance on restored scroll positions.",
+        "durationMs": 680,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Render the photograph, heading, live amount and controls immediately in their final positions."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "kuri_logo",
+        "welcome_budget_photo_landscape",
+        "welcome_budget_photo_portrait",
+        "kuri_ro_vault"
+      ],
+      "transformation": {
+        "compact": "Use the portrait crop and the reference’s vertical order. Keep the paired panel side by side and stack the two CTA buttons when necessary. Keep the weekly amount readable without horizontal scrolling.",
+        "medium": "Use a taller landscape crop. Keep the name and shortcuts on opposite sides, with the action group below the heading and the joined panel anchored at the lower right. Move the panel below the shortcuts before any collision.",
+        "expanded": "Retain the full photographic field, upper-left display, upper-right shortcuts, open middle, lower-left actions and lower-right joined panel."
+      }
+    },
+    {
+      "id": "features",
+      "layoutFamily": "about",
+      "layoutCases": [
+        "fabrica-12-team"
+      ],
+      "referenceDirectionId": "fabrica-12-team",
+      "purpose": "Explain the budgeting philosophy through recognizable everyday activities.",
+      "userQuestion": "Can I keep the things I enjoy in my budget while managing different wallets?",
+      "stage": "qualify",
+      "dependencies": [
+        "hero"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomePhilosophySection.jsx establishes the Smart, not kuripot message, combined wallets, spending awareness and planning.",
+        "src/features/welcome/WelcomeFeaturesSection.jsx provides accounts, weekly limits, bills and savings views."
+      ],
+      "copy": {
+        "eyebrow": "Features",
+        "heading": "Smart,\nnot kuripot.",
+        "body": [
+          "Keep the things you love in your budget.",
+          "See your cash, bank accounts, GCash and Maya together. Check what’s left before you spend.",
+          "Set a weekly limit, check upcoming bills and plan what to save."
+        ],
+        "callsToAction": [
+          {
+            "label": "Try the demo",
+            "target": "#demo"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1662×946. Use a single editorial composition inset approximately 3.3% horizontally, with a content height around 84% of the reference. The left 61% contains the label at x=8%, y=20%, a two-line heading at x=8%, y=26% in a 44%-wide box and open space through y=69%. Place the short invitation, wallet explanation and CTA in the lower-left column at x=8–30%, with the planning explanation at x=34–57%. The right 36% contains four photographic units in a tightly joined 2×2 arrangement from x=61–95%, y=12–89%. Each portrait image is approximately 0.77:1 with a narrow seam. Use four meaningful scenes with concise lower-left labels: All your wallets, Everyday spending, Upcoming bills, Savings goals. Each card links to its corresponding demo view. Use an accessible link affordance in the upper corner only when actionable. Preserve the light surrounding canvas and approved card language. No desktop portrait of an invented team member is needed. Mobile geometry is derived because this reference has no paired mobile image. At a 390px reference width, use 6% side insets, a two-line heading across 88% width, one stacked explanation and CTA group, then a 2×2 media grid spanning 88% width. Each tile occupies approximately 43% of the viewport width at the same portrait ratio. Target a 390×900 composition with the introductory material in the upper 44% and photography in the lower 56%, expanding for accessibility. No overlays outside the media bounds.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "scroll_enter",
+        "behavior": "Use Sequence as individual photo rows approach the viewport. Move each tile 12px horizontally into alignment while opacity settles, with 70ms between adjacent tiles and a maximum 210ms delay. Keep the adjacent explanation and links readable throughout.",
+        "durationMs": 520,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Show all four photographs, labels and links immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "feature_wallets_photo",
+        "feature_daily_spending_photo",
+        "feature_bills_photo",
+        "feature_savings_photo"
+      ],
+      "transformation": {
+        "compact": "Stack the heading, explanations and demo action above the retained two-column photo grid. Keep the four destination labels visible without hover.",
+        "medium": "Use four columns for introductory content and four for the two-by-two media grid. Stack the lower explanatory paragraphs within the left half.",
+        "expanded": "Use the reference’s broad left editorial area, two lower text columns and full-height right photo grid with four portrait crops."
+      }
+    },
+    {
+      "id": "demo",
+      "layoutFamily": "feature",
+      "layoutCases": [
+        "fabrica-07-showreel"
+      ],
+      "referenceDirectionId": "fabrica-07-showreel",
+      "purpose": "Let visitors operate the existing six-view sample budget without creating an account.",
+      "userQuestion": "What happens when I record a purchase, adjust a limit or plan savings?",
+      "stage": "evaluate",
+      "dependencies": [
+        "hero",
+        "features"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomeFeaturesSection.jsx implements the six existing demo views, sample transactions, currency controls, preview appearance, sliders and reset.",
+        "src/features/welcome/useWelcomeDemo.js supplies in-memory wallets, income, expenses, weekly spending, planned contributions, undo and reset.",
+        "The demo hook explicitly keeps sample data in memory without accessing account data."
+      ],
+      "copy": {
+        "heading": "Try it on sample data.",
+        "body": [
+          "Log a purchase, then check your wallet and weekly budget. No sign-in needed. Nothing is saved."
+        ],
+        "callsToAction": [
+          {
+            "label": "Get started free",
+            "target": "/register"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1545×1018. Preserve the single dominant rounded media frame at x=3–97%, y=7–92%, approximately 1.68:1, with no competing side column. Replace the showreel photograph and playback control with one operating native Kuri preview because visitors must manipulate financial data directly. Keep the active balance and transaction controls near the frame’s center, using the reference’s central focal point. Include a compact one-line heading and supporting copy inside the frame’s upper 18%, with a persistent Sample data label. Put the six view controls in one row below it, followed by the active view across the central 55–65% of the frame. Keep Reset demo and Dark preview accessible, with registration subordinate to the demonstration at its lower edge. The default Quick add view shows Total balance ₱24,850, Coffee −₱120, Jeepney −₱45, Groceries −₱850 and Payout +₱2,500. Recent activity starts with Lunch −₱150 from GCash and Salary +₱35,000 from Bank. Preserve Undo last entry when available. Accounts shows Cash ₱4,850, GCash ₱3,000, Maya ₱2,000 and Bank ₱15,000, combined balance and existing PHP, USD, EUR, GBP and JPY sample conversions. Budget shows ₱1,000 spent from ₱1,500, ₱500 remaining and a ₱500–₱5,000 limit slider in ₱50 increments. Cash flow shows monthly income ₱35,000, expenses ₱10,150 and net ₱24,850, plus the existing percentage switch. Bills shows Mobile plan, GCash, Due tomorrow and Pay ₱350 in demo. Savings shows Weekend trip, ₱7,500 of ₱10,000 and a planned contribution slider from ₱0–₱2,500 in ₱50 increments with Planning only. Your sample balance stays the same. All figures are initial values bound to shared state. Mobile reference 1536×1024 is a landscape crop with one frame at x=2.7–97.3%, y=5.4–94.6%, approximately 1.59:1. Preserve its centered title and single-frame hierarchy. On an actual 390px phone, retain a 94% width frame and let its height expand to approximately 640–820px for legible controls. Use a one- or two-line heading, a compact wrapping view selector and one active panel. The native interface replaces the play button on both sizes and requires no video or fabricated capture.",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "scroll_enter",
+        "behavior": "Use Media once on the preview’s inner visual area, easing from scale 1.02 to 1 with a short opacity transition on its independent caption. Keep the frame, view controls and focus targets stationary. Subsequent tab changes use a separate 180ms content crossfade without replaying the entrance.",
+        "durationMs": 600,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Show the active preview immediately. Switch views and update numbers without interpolation."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Use one fluid-height frame. Arrange the six existing view buttons in two or three rows, retain their order and keep the active panel immediately below. Stack transaction controls and activity where needed. Keep reset, appearance, currency and range controls fully operable.",
+        "medium": "Keep one frame with a six-item row when it fits, otherwise two rows of three. Use a two-column interior for transactions and recent activity when each column remains readable.",
+        "expanded": "Keep the wide frame and centered focal hierarchy. Present the default transaction choices and activity together, with the selected view occupying the full usable content area."
+      }
+    },
+    {
+      "id": "comparison",
+      "layoutFamily": "feature",
+      "layoutCases": [
+        "fabrica-10-case-study"
+      ],
+      "referenceDirectionId": "fabrica-10-case-study",
+      "purpose": "Show the connection between a recorded transaction, its wallet, the total balance and the monthly report.",
+      "userQuestion": "What does Kuri update for me when I log an expense?",
+      "stage": "prove",
+      "dependencies": [
+        "demo"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomeComparisonSection.jsx contains the By hand and With Kuri comparison and its latest-entry fallback.",
+        "src/features/welcome/useWelcomeDemo.js calculates wallet balances, total income, expenses and remaining budget from the same entries."
+      ],
+      "copy": {
+        "eyebrow": "Why Kuri",
+        "heading": "One entry updates\nthe whole picture.",
+        "body": [
+          "By hand, you update the wallet, recalculate your balance and revise the monthly report.",
+          "With Kuri, all three reflect the same entry."
+        ],
+        "callsToAction": [
+          {
+            "label": "Try the demo",
+            "target": "#demo"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1774×887. Use the reference’s four-unit composition spanning x=2.6–97.5%, y=10–90%, with approximate column proportions 50:23:27 and narrow 8px seams. One photographic transaction story fills the left half at roughly 1.18:1. Place Why Kuri and Sample data near its upper-left corner, the two-line heading across the middle-left 75% of that image, and the demo action at bottom left. The center full-height panel contains the By hand / With Kuri pressed-button group, previous balance, latest entry and affected wallet, followed by the appropriate explanatory sentence. The right column contains two stacked units at approximately 52:48 height for Total balance and Monthly expenses or Monthly income. Use tabular figures and a truthful budget progress indicator only where its denominator is available. Replace the reference’s testimonial, performance score and decorative chart with the existing connected demo values. Initially show Previous balance ₱25,000, Lunch −₱150, GCash ₱3,000, Total balance ₱24,850 and Monthly expenses ₱10,150. After a single coffee purchase from the reset state, show Previous balance ₱24,850, Coffee −₱120, Cash ₱4,730, Total balance ₱24,730 and Monthly expenses ₱10,270. In By hand mode, replace the three derived results with Update wallet, Recalculate and Update report. The reference has no mobile pair. Derive a 390×980 target with 6% side gutters, one 88%-wide image about 290px high, the comparison controls and transaction panel immediately below at approximately 33% of the overall height, then two similarly sized result units. Allow them to stack below 360px. Keep the heading to two or three lines and avoid overlapping text with the image subject.",
+      "motion": {
+        "purpose": "explanation",
+        "trigger": "state_change",
+        "behavior": "When the visitor changes comparison mode or records a transaction, keep the source entry stationary. Transition the affected wallet, total and report figures in reading order with 60ms offsets. Interpolate monetary values only when the underlying numbers change. Announce the final transaction result once.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Replace the results immediately while retaining labels, focus and the accessible status message."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "comparison_purchase_photo"
+      ],
+      "transformation": {
+        "compact": "Place the full-width purchase photograph first, followed by the mode selector and transaction details, then the two financial results. Keep the entry adjacent to its effects and allow long figures to expand the panels.",
+        "medium": "Use the left half for the photographic story and the right half for the transaction details. Put the two result units side by side beneath the transaction area or across the next row when necessary.",
+        "expanded": "Maintain the 50:23:27 composition, one tall photo, one full-height transaction unit and two stacked financial results."
+      }
+    },
+    {
+      "id": "ro_vault",
+      "layoutFamily": "about",
+      "layoutCases": [
+        "fabrica-06-about"
+      ],
+      "referenceDirectionId": "fabrica-06-about",
+      "purpose": "Show how Kuri responds to the visitor’s current sample budget and offers optional guidance.",
+      "userQuestion": "How does Kuri respond when my weekly budget changes?",
+      "stage": "explain",
+      "dependencies": [
+        "demo",
+        "comparison"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomeRoVaultSection.jsx supplies My week, Wave, Celebrate, Think and Lock interactions using the existing KuriCanvas.",
+        "src/features/welcome/WelcomeWisdomSection.jsx supplies Get a money tip.",
+        "src/constants/vaultyTips provides the existing tip collection.",
+        "src/features/welcome/useWelcomeDemo.js supplies contextual messages for low remaining amounts, overspending, payouts, purchases and bill payments."
+      ],
+      "copy": {
+        "eyebrow": "Meet Kuri",
+        "heading": "Meet Kuri\nthe Ro-Vault.",
+        "body": [
+          "Check how your week is going, try a mood or ask Kuri for a budgeting tip.",
+          "Hi, I’m Kuri! Try a sample purchase and I’ll help you keep an eye on your week."
+        ],
+        "callsToAction": [
+          {
+            "label": "Get a money tip",
+            "target": "action:next_tip"
+          },
+          {
+            "label": "My week",
+            "target": "action:show_week"
+          }
+        ]
+      },
+      "layout": "Expose the existing public anchor #ro-vault on this section while retaining ro_vault as the blueprint identifier. Desktop reference 1505×1045. Preserve the shallow, nearly full-width media strip at x=0.5–99.5%, y=6–22%, approximately 8.8:1. Use one dark, directional photographic crop of a familiar budgeting surface, without duplicating the screenshot’s navigation. Keep the reference’s generous separation before the editorial group. Place the small label at x=2.6%, y=42%. Start the main copy at x=26%, y=42% with a two-line heading in a 48%-wide box and a concise explanation below. Use the open right quarter for the existing interactive KuriCanvas and current-week response, a necessary adaptation for the working mascot. Keep the response beside its My week and Get a money tip controls. At y=78–95%, reproduce the four compact units in a single row across 95% width, each containing a small square preview of the same existing mascot rendered in its relevant mood and its action label: Wave, Celebrate, Think, Lock. Use the current mood message as supporting text when selected, without adding decorative numbering. The four previews reuse existing character states and do not require new character artwork. Mobile is derived from the desktop-only reference. At 390×1050, use one shallow 96%-wide photographic strip approximately 90px high, then a single editorial column with 6% gutters, the label, a two-line heading, the centered live mascot and current message. Keep its actions beside or below the message. Arrange four mood controls in a 2×2 group spanning the lower 30% with no overlap. Let content determine final height.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "On a mood selection, tip request or return to My week, coordinate the existing mascot expression with a short opacity change on the response. Keep the selected button visibly pressed. Changes to the shared sample budget restore the appropriate contextual response. Respect the stored sound setting and existing haptic feedback.",
+        "durationMs": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Show the final expression and message immediately. Disable continuous mascot motion while preserving every action."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "ro_vault_tabletop_panorama",
+        "kuri_ro_vault"
+      ],
+      "transformation": {
+        "compact": "Use the shallow strip, stacked introduction, existing mascot, live response and controls in source order. Keep the four mood controls in a two-by-two grid and expand the response naturally.",
+        "medium": "Keep the label in a narrow left column, with the introduction and mascot sharing the remaining columns. Use two rows of mood controls when four would be cramped.",
+        "expanded": "Preserve the offset heading, shallow panoramic strip, open editorial space and four-unit row. Place Kuri in the available right-hand space without obscuring the copy."
+      }
+    },
+    {
+      "id": "get_started",
+      "layoutFamily": "cta",
+      "layoutCases": [
+        "xodexdesign-09-cta"
+      ],
+      "referenceDirectionId": "xodexdesign-09-cta",
+      "purpose": "Provide a clear registration decision after visitors have explored the product.",
+      "userQuestion": "How do I start tracking my own pesos?",
+      "stage": "act",
+      "dependencies": [
+        "demo",
+        "comparison",
+        "ro_vault"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomeFinalCTA.jsx provides registration, sign-in and the existing installation flow.",
+        "src/pages/WelcomePage.jsx obtains install eligibility from usePWAInstall and excludes installed devices."
+      ],
+      "copy": {
+        "heading": "Start tracking\nyour pesos\nwith Kuri.",
+        "body": [],
+        "callsToAction": [
+          {
+            "label": "Get started free",
+            "target": "/register"
+          },
+          {
+            "label": "Sign in",
+            "target": "/login"
+          },
+          {
+            "label": "Install Kuri",
+            "target": "action:install_kuri"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1867×842. Use the compact centered CTA composition because the existing conversion routes to registration and needs no contact form. One centered column occupies approximately x=37–63% with a three-line heading at y=30–57%, followed by a primary action at y=63–72%. Keep a minimum text width sufficient for the approved heading scale, extending to 38% when necessary. Preserve the broad negative space on both sides and approximately 25% vertical breathing room above and below the group. Put Sign in and the eligible Install Kuri action on a quiet line beneath the main button. There are no media boxes or overlaps. Mobile reference 1131×1391. Keep the three-line heading centered in x=15–85%, y=29–56%, with the primary action at x=11–89%, y=63–73% and supporting actions underneath. Apply the approved light canvas, sentence-case typography and button system. The reference contributes only its centered geometry. Allow the section to grow vertically for installation guidance.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Give registration and sign-in immediate pressed feedback. On an eligible installation request, open the existing installation disclosure with a small 8px inward translation and opacity transition. Keep focus within the dialog when modal and return it to the invoking control on dismissal.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Apply pressed states and show or dismiss the installation guidance immediately."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Maintain the centered three-line invitation and a wide primary pill. Put Sign in and Install Kuri below, wrapping only when required.",
+        "medium": "Use a centered column about half the viewport width with generous vertical space and subordinate links below the primary action.",
+        "expanded": "Keep the narrow central composition and large surrounding whitespace. Do not introduce a form, illustration or additional promotional copy."
+      }
+    },
+    {
+      "id": "footer",
+      "layoutFamily": "footer",
+      "layoutCases": [
+        "fabrica-16-footer"
+      ],
+      "referenceDirectionId": "fabrica-16-footer",
+      "purpose": "Help visitors return to the demo, revisit explanations or access their account.",
+      "userQuestion": "Where can I revisit a feature or sign in?",
+      "stage": "continue",
+      "dependencies": [
+        "get_started"
+      ],
+      "evidence": [
+        "src/features/welcome/WelcomeFooter.jsx supplies the existing logo, tagline, account links, section anchors and back-to-top action."
+      ],
+      "copy": {
+        "heading": "Kuri",
+        "body": [
+          "Know your money. Own your choices.",
+          "Explore Kuri",
+          "Your account"
+        ],
+        "callsToAction": [
+          {
+            "label": "Features",
+            "target": "#features"
+          },
+          {
+            "label": "Live demo",
+            "target": "#demo"
+          },
+          {
+            "label": "Why Kuri",
+            "target": "#comparison"
+          },
+          {
+            "label": "Meet Kuri",
+            "target": "#ro-vault"
+          },
+          {
+            "label": "Sign in",
+            "target": "/login"
+          },
+          {
+            "label": "Get started free",
+            "target": "/register"
+          },
+          {
+            "label": "Back to top",
+            "target": "#hero"
+          }
+        ]
+      },
+      "layout": "Desktop reference 1568×1003. Use two principal columns at x=4.5–46% and x=53–95%. Place the two-line tagline near y=8–16%, with the original small Kuri logo and name beneath in the reference’s avatar position. Use the upper-right area for the account invitation and registration action in place of the newsletter form. Preserve the mid-page negative space and lower-left utility position for Back to top. At approximately y=48–65%, split the right half into Explore Kuri and Your account link columns. The large single-line Kuri name occupies the lower-right display box at x=53–95%, y=69–88%. Use the existing logo once at small size and typeset the lower display name using the approved display role. Keep the final 7–9% as a subdued legal baseline with the current year and Kuri. Do not add fictitious social profiles, contact details, newsletter subscriptions, testimonials or legal destinations. Mobile reference 789×1994. Stack the tagline and logo at x=7.5–92%, y=3–17%, account action around y=20–40%, and Back to top below. Retain paired navigation columns around y=60–73% and the single-line display name across the lower 80% width. End with a compact legal baseline. Reduce empty form-related space proportionally because no newsletter exists. Keep the surrounding footer light as approved. No image overlap or photographic media.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Use direct link and focus feedback. Back to top targets the hero and restores a sensible focus location. Use native scrolling with smooth behavior only when motion is allowed. Do not replay the hero entrance.",
+        "durationMs": 160,
+        "easing": "ease-out",
+        "reducedMotion": "Use immediate link states and instant anchor navigation."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "kuri_logo"
+      ],
+      "transformation": {
+        "compact": "Stack the identity, account invitation and return action. Keep two short navigation columns, then the large Kuri name and legal baseline.",
+        "medium": "Retain two broad columns with the account invitation above the link groups. Move the large display name below them when space is limited.",
+        "expanded": "Preserve the asymmetric two-column footer, separated link groups, lower-right display name and compact baseline."
+      }
+    }
+  ],
+  "responsive": [
+    "Use compact below 768px, medium from 768px through 1199px and expanded from 1200px. Validate at 320, 390, 768, 1024, 1440 and 1920 CSS pixels.",
+    "Apply the approved typeScale, radius, spacing, buttons and surfaces consistently. Use the nearest approved heading step for each reference’s prominence. Never import typography or decorative treatments from another reference.",
+    "Reference image dimensions establish relative geometry. Let real content, 200% zoom, browser text enlargement and translated currency values increase section height without clipping.",
+    "Treat the desktop-only features, comparison and mascot mobile layouts as derived assumptions requiring browser verification. The supplied showreel mobile image is landscape, so the working demo needs additional phone-height accommodation.",
+    "Keep source order, anchor destinations, visible sample-data labels, financial relationships and registration priority consistent across sizes.",
+    "Use the separate landscape and portrait hero crops. Preserve negative space behind text and keep the character, amount and touch controls clear of photo boundaries.",
+    "Retain the existing header and contextual action bar outside transformed reveal containers. Account for their heights, device safe areas and keyboard focus when calculating available space.",
+    "All controls must retain at least 44px touch targets. Allow navigation and demo selectors to wrap before horizontal page overflow occurs.",
+    "Keep the original public anchor #ro-vault as a compatibility target within the ro_vault section. Preserve #hero, #features, #demo and #comparison unchanged.",
+    "Use the existing local demo appearance toggle only within the interactive preview. It must leave the welcome page’s approved light surface sequence unchanged."
+  ],
+  "interactions": [
+    "Preserve the existing authentication lifecycle. Redirect authenticated users to / after loading and retain the session-expired notice and URL cleanup for signed-out visitors.",
+    "Use the existing shared useWelcomeDemo state for the hero, six demo views, comparison and mascot. Keep financial data in memory and separate from real accounts.",
+    "The hero’s Track spending, Check balances, Set a weekly limit and Plan savings links select Quick add, Accounts, Budget and Savings respectively before navigating to #demo. The four feature photographs select Accounts, Quick add, Bills and Savings in reading order.",
+    "Log ₱120 coffee adds the existing coffee entry when cash is sufficient. Undo coffee removes that latest entry. See your updated budget selects Budget and moves to #demo. Prevent transactions that would overdraw a sample wallet, with visible disabled-state reasoning.",
+    "Preserve Quick add, Accounts, Budget, Cash flow, Bills and Savings as named native controls with visible and accessible selected states. If implemented as tabs, use the standard tablist, tab, tabpanel and arrow-key behavior. Preserve the current view through responsive changes.",
+    "Use Philippine currency formatting and tabular numerals. Keep signed credits and debits understandable without color. Label alternate currency conversions as sample rates. Never imply a live exchange-rate feed.",
+    "Keep Undo last entry, Reset demo, Dark preview, percentage display, currency selection, weekly limit and planned contribution controls. Reset returns the financial example, contribution, weekly limit, currency and selected view to their existing initial values.",
+    "Pay ₱350 in demo records the mobile plan once, changes the bill state to Paid and disables duplicate payment. A savings contribution alters the plan only. It must leave the sample cash balance unchanged.",
+    "By hand and With Kuri share one latest transaction. Preserve the initial Lunch fallback and update the comparison whenever an entry changes. Selecting a comparison mode never creates another transaction.",
+    "Use My week to restore the current budget message. Wave, Celebrate, Think and Lock select the existing mood responses. Get a money tip draws from the existing tip collection without immediately repeating the current tip.",
+    "Preserve opt-in sound and existing haptic feedback. Provide a polite status region for final transaction, undo and reset messages. Avoid announcing every animation frame.",
+    "Use the existing installation hook and eligibility checks. Show Install Kuri only when the device supports the existing install flow and the application is not installed. On iOS, retain the Safari Share and Add to Home Screen instructions. Handle dismissal without falsely reporting installation.",
+    "Use 120–200ms feedback for buttons, navigation and disclosures, and 160–250ms transitions for changed financial values, progress and selected views. Avoid transition: all, hover-only information and scale-from-zero entrances.",
+    "Implement one-time Rise, Sequence and Media reveals with visible CSS defaults. Prepare below-viewport groups individually using IntersectionObserver with threshold 0 and a positive 120px bottom root margin. Unobserve immediately on entry and keep completed groups visible. Skip hidden preparation for initially visible or restored-scroll content.",
+    "Keep native scrolling. Cap item staggering at 240ms, resolve skipped groups immediately during rapid navigation and avoid nesting reveal transforms. Cleanup and reduced-motion changes must disconnect owned observers, cancel only owned animations and restore final visible states."
+  ],
+  "acceptanceCriteria": [
+    "The blueprint retains exactly six substantive welcome sections plus the footer and navigation. The authenticated application remains outside the redesign.",
+    "The implementation matches the recorded reference compositions at desktop and mobile widths, including the near-full-width photograph, joined mascot-and-balance unit, four-photo grid, single demo frame, transaction comparison proportions, mascot controls, centered closing action and asymmetric footer.",
+    "All selected photographs have verified provenance and sufficient crop quality before Build. Use the original Kuri logo and mascot artwork. No reference screenshots, studio identities or invented portraits appear on the page.",
+    "Use the approved Inter family and weights. Build must verify the actual loaded FontFace entries after document.fonts.ready, check the designed family and weights and retain the applicable font license.",
+    "Get started free always routes to /register, Sign in always routes to /login and every public section anchor reaches the intended visible destination.",
+    "The sample starts with ₱24,850 total balance, ₱1,000 spent and ₱500 left from the ₱1,500 weekly limit. Logging one coffee produces ₱24,730 total, ₱4,730 cash, ₱1,120 spent, ₱380 remaining and ₱10,270 monthly expenses. The comparison and mascot reflect the same entry. Undo restores the initial figures.",
+    "Verify all six demo views, sample currency conversion, monthly percentage display, appearance toggle, range controls, payment prevention, savings planning, reset, mascot moods and money tips. Preserve the existing no-account and in-memory boundaries.",
+    "Verify authenticated redirect, session-expiry handling, menu keyboard behavior, sound preference, installation eligibility and sticky action visibility. No fixed element obscures the demo, registration action or focused control.",
+    "Check keyboard operation, visible focus, meaningful accessible names, contrast over both photographic crops, signed monetary values, live announcements, touch targets and 200% zoom. No horizontal page overflow occurs at 320px.",
+    "Build must record actual browser evidence of the fresh hero entrance, the features Sequence reveal and the demo Media reveal. Verify interaction feedback independently from entrance animations.",
+    "Rapidly scroll down and up twice, reload at a middle scroll position, resize across breakpoints and toggle reduced motion during playback. Confirm visited content stays visible, reveals never replay, no navigation is gated and the page remains usable without animation scripting.",
+    "Record the sample financial figures as illustrative demo data in the final verification note. Confirm that responsive adaptations for references without phone images were tested and that no unsupported outcomes, endorsements or extra marketing claims were introduced."
+  ]
+}

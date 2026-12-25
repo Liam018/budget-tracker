@@ -17,7 +17,7 @@
 .container {
   @apply mx-auto max-w-7xl;
   width: min(90%, 76rem);
-  border-top: 1px solid #cdd2df;
+  padding-inline: 1rem;
 }
 
 .main {
@@ -29,7 +29,8 @@
 }
 
 .brand img {
-  @apply size-9 object-contain;
+  @apply size-9 object-contain rounded-xl;
+  box-shadow: var(--neu-raised-sm);
 }
 
 .tagline {
@@ -60,9 +61,11 @@
 }
 
 .bottom {
-  @apply justify-between gap-x-4 border-t border-slate-300 pt-3;
+  @apply justify-between gap-4 p-4 rounded-2xl;
+  box-shadow: var(--neu-inset);
 }
 
+.footer .signup,
 .bottom a {
   padding-inline: 1rem;
   box-shadow: var(--neu-raised-sm);

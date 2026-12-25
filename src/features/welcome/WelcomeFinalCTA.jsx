@@ -28,7 +28,7 @@ export function WelcomeFinalCTA({ install }) {
       <h2>Every peso has a purpose.</h2>
       <p>Start discovering where yours goes with Kuri.</p>
       <div className="welcome-buttons">
-        <Link className="welcome-primary" to="/register">Get started free <ArrowRight size={18} /></Link>
+        <Link className="btn-primary welcome-primary" to="/register">Get started free <ArrowRight size={18} /></Link>
         <Link className="welcome-secondary" to="/login">Sign in</Link>
       </div>
       {install.available && <button className="demo-link" onClick={() => install.setOpen(true)}>

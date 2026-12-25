@@ -193,7 +193,7 @@ export function WelcomeStickyBar({ show, install }) {
           <p>{isIOS ? "In Safari, tap Share, then Add to Home Screen. Tap Add to confirm." :
             "Add Kuri to your device for quick access to your budget."}</p>
           <div className="welcome-buttons">
-            {!isIOS && <button className="welcome-primary" onClick={async () => {
+            {!isIOS && <button className="btn-primary welcome-primary" onClick={async () => {
               await promptInstall()
               setOpen(false)
             }}><Download size={18} /> Install</button>}

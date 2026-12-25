@@ -66,8 +66,9 @@ export default function WelcomePage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="welcome">
+        <a href="#welcome-content" className="welcome-skip">Skip to content</a>
         <WelcomeNavbar soundEnabled={sound} onToggleSound={toggleSound} />
-        <main>
+        <main id="welcome-content">
           <WelcomeHeroSection demo={demo} onPokeMascot={feedback} onBudget={() => setTool("Budget")} />
           <WelcomePhilosophySection />
           <WelcomeFeaturesSection demo={demo} tab={tool} setTab={setTool} onInteract={feedback} />
@@ -76,7 +77,7 @@ export default function WelcomePage() {
           <WelcomeFinalCTA install={install} />
         </main>
         <WelcomeFooter />
-        <WelcomeStickyBar show={sticky && !demoVisible} install={install} />
+        <WelcomeStickyBar show={install.available && sticky && !demoVisible} install={install} />
         <span className="sr-only" role="status">{demo.notice}</span>
       </div>
     </MotionConfig>
